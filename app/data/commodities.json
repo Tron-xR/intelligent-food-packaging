@@ -38,11 +38,13 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 10,
     "sources": {
       "composition": "usda_sr_legacy:169910",
       "ph": "ph_list (ripe)",
       "respiration": "usda_ah66: 35 mg/kg/h at 10 °C",
-      "map_recipe": "ca_fruits"
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -66,10 +68,12 @@
       },
       "frozen": null
     },
+    "lowest_safe_temp_c": 4.5,
     "sources": {
       "composition": "usda_sr_legacy:173044",
       "ph": "ph_list (canned)",
-      "respiration": "usda_ah66: 34 mg/kg/h at 10 °C"
+      "respiration": "usda_ah66: 34 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -110,11 +114,13 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 7,
     "sources": {
       "composition": "usda_sr_legacy:169926",
       "ph": "ph_list",
       "respiration": "usda_ah66: 19 mg/kg/h at 15 °C",
-      "map_recipe": "ca_fruits"
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -155,11 +161,13 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 11.5,
     "sources": {
       "composition": "usda_sr_legacy:173944",
       "ph": "ph_list",
       "respiration": "usda_ah66: 80 mg/kg/h at 10 °C",
-      "map_recipe": "ca_fruits"
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -200,11 +208,13 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 7,
     "sources": {
       "composition": "usda_sr_legacy:169124",
       "ph": "ph_list",
       "respiration": "usda_ah66: 6 mg/kg/h at 10 °C",
-      "map_recipe": "ca_fruits"
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -314,10 +324,12 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 4.5,
     "sources": {
       "composition": "usda_sr_legacy:169134",
       "ph": "ph_list",
-      "respiration": "usda_ah66: 12 mg/kg/h at 10 °C"
+      "respiration": "usda_ah66: 12 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -351,11 +363,13 @@
       },
       "frozen": null
     },
+    "lowest_safe_temp_c": 3,
     "sources": {
       "composition": "usda_sr_legacy:169097",
       "ph": "ph_list (Florida)",
       "respiration": "usda_ah66: 8 mg/kg/h at 10 °C",
-      "map_recipe": "ca_fruits"
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -389,11 +403,13 @@
       },
       "frozen": null
     },
+    "lowest_safe_temp_c": 11,
     "sources": {
       "composition": "usda_sr_legacy:167746",
       "ph": "ph_list (juice)",
       "respiration": "usda_ah66: 11 mg/kg/h at 10 °C",
-      "map_recipe": "ca_fruits"
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -425,10 +441,12 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 3,
     "sources": {
       "composition": "usda_sr_legacy:169086",
       "ph": "ph_list",
-      "respiration": "usda_ah66: 24 mg/kg/h at 10 °C"
+      "respiration": "usda_ah66: 24 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -507,11 +525,13 @@
       },
       "frozen": null
     },
+    "lowest_safe_temp_c": 4.5,
     "sources": {
       "composition": "usda_sr_legacy:171705",
       "ph": "ph_list",
       "respiration": "usda_ah66: 105 mg/kg/h at 10 °C",
-      "map_recipe": "ca_fruits"
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -542,10 +562,12 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 4.5,
     "sources": {
       "composition": "usda_sr_legacy:167765",
       "ph": "ph_list",
-      "respiration": "usda_ah66: 8 mg/kg/h at 10 °C"
+      "respiration": "usda_ah66: 8 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -586,11 +608,13 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 7,
     "sources": {
       "composition": "usda_sr_legacy:170457",
       "ph": "ph_list",
       "respiration": "usda_ah66: 15 mg/kg/h at 10 °C",
-      "map_recipe": "ca_vegetables"
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -622,11 +646,13 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 3,
     "sources": {
       "composition": "usda_sr_legacy:170026",
       "ph": "ph_list",
       "respiration": "usda_ah66: 16 mg/kg/h at 10 °C",
-      "map_recipe": "ca_vegetables"
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -729,10 +755,12 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 7,
     "sources": {
       "composition": "usda_sr_legacy:169231",
       "ph": "ph_list",
-      "respiration": "usda_ah66: 63 mg/kg/h at 20 °C"
+      "respiration": "usda_ah66: 63 mg/kg/h at 20 °C",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -764,10 +792,12 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 7,
     "sources": {
       "composition": "usda_sr_legacy:169260",
       "ph": "ph_list (cooked)",
-      "respiration": "usda_ah66: 91 mg/kg/h at 10 °C"
+      "respiration": "usda_ah66: 91 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -800,11 +830,13 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 7,
     "sources": {
       "composition": "usda_sr_legacy:169228",
       "ph": "ph_list",
       "respiration": "usda_ah66: 69 mg/kg/h at 12.5 °C",
-      "map_recipe": "ca_vegetables"
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -1005,11 +1037,13 @@
       },
       "frozen": null
     },
+    "lowest_safe_temp_c": 7,
     "sources": {
       "composition": "usda_sr_legacy:168409",
       "ph": "ph_list",
       "respiration": "usda_ah66: 26 mg/kg/h at 10 °C",
-      "map_recipe": "ca_vegetables"
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -1051,11 +1085,13 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 7,
     "sources": {
       "composition": "usda_sr_legacy:170427",
       "ph": "ph_list (green)",
       "respiration": "usda_ah66: 12 mg/kg/h at 10 °C",
-      "map_recipe": "ca_vegetables"
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {
@@ -1132,11 +1168,13 @@
         "source": "foodkeeper"
       }
     },
+    "lowest_safe_temp_c": 7,
     "sources": {
       "composition": "usda_sr_legacy:169961",
       "ph": "ph_list (string beans)",
       "respiration": "usda_ah66: 58 mg/kg/h at 10 °C",
-      "map_recipe": "ca_vegetables"
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
     }
   },
   {

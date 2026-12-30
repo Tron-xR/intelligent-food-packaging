@@ -153,6 +153,13 @@ def _storage_warnings(request: RecommendationRequest, category: str) -> list[str
             f"Freezing is not recommended for {reference['name']}; "
             "disregard the shelf-life estimate."
         )
+    if reference is not None and environment.storage_type is not StorageType.FROZEN:
+        lowest = reference.get("lowest_safe_temp_c")
+        if lowest is not None and temperature < lowest:
+            warnings.append(
+                f"{reference['name']} risks chilling injury below {lowest:g} °C; "
+                "the shelf-life estimate may be too long."
+            )
     return warnings
 
 
@@ -684,7 +691,7 @@ def recommend(request: RecommendationRequest) -> RecommendationResponse:
     return RecommendationResponse(
         recommendations=output,
         alternatives=alternatives,
-        model_version="rules-v4",
+        model_version="rules-v5",
         disclaimer=(
             "Decision-support only. Validate the selected packaging, process conditions, "
             "shelf-life claim, and applicable food-safety requirements with a qualified "

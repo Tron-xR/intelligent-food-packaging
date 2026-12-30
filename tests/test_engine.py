@@ -321,3 +321,18 @@ def test_freezing_unsuitable_foods_is_flagged() -> None:
 
     assert any("not recommended for Lettuce" in warning for warning in lettuce.warnings)
     assert not any("Freezing" in warning for warning in mango.warnings)
+
+
+@pytest.mark.parametrize(
+    ("storage", "temperature", "expected"),
+    [
+        (StorageType.CHILLED, 4, True),
+        (StorageType.CHILLED, 10, False),
+        (StorageType.FROZEN, -18, False),
+    ],
+)
+def test_chilling_injury_is_flagged(
+    storage: StorageType, temperature: float, expected: bool
+) -> None:
+    mango = shelf_life("Mango", CommodityCategory.FRESH_PRODUCE, 83, storage, temperature)
+    assert any("chilling injury" in warning for warning in mango.warnings) is expected

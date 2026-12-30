@@ -128,6 +128,7 @@ Reference data lives in `app/data/`. Each commodity and material lists its sourc
 - Gas-mix recipes are midpoints of published controlled-atmosphere storage ranges. `"map_recipe": null` means no recipe is recommended or the evidence is inconclusive. Produce without the field uses a generic, unsourced rule.
 - Shelf life comes from FAO storage tables for fresh produce and USDA FoodKeeper for most other foods. Warmer storage shortens it using the Q10 values in USDA Agriculture Handbook 66; colder storage never extends it. FoodKeeper describes home storage after purchase, so meat and fish figures are short.
 - Foods without a `shelf_life` record, and inputs that contradict the reference, use an unsourced category estimate. The response field `shelf_life_source` is then `null`.
+- `lowest_safe_temp_c` is the lower end of the chilling-injury limit in USDA Agriculture Handbook 66. Unfrozen storage below it adds a warning.
 - OTR is at about 23 °C and WVTR at 38 °C/90% RH. Each material's `barrier_basis` gives the test conditions and any scaling.
 - Micro-perforated LDPE, paper laminate, the ready-to-eat meal composition, and all rule thresholds are still unsourced estimates. So are material thickness ranges, cost tiers and compatibility flags.
 

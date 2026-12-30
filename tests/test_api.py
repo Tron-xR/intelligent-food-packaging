@@ -37,7 +37,7 @@ def test_recommendation_endpoint_returns_ranked_results() -> None:
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["model_version"] == "rules-v4"
+    assert payload["model_version"] == "rules-v5"
     assert len(payload["recommendations"]) >= 3
     assert all(item["recommendation_id"] for item in payload["recommendations"])
     assert (

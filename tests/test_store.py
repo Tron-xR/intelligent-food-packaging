@@ -76,7 +76,7 @@ def test_history_filters_by_feedback_and_pages(tmp_path: Path) -> None:
     history = store.list_recommendations(limit=10)
     assert [item.recommendation for item in history] == saved[::-1]
     assert history[0].request == request
-    assert history[0].model_version == "rules-v4"
+    assert history[0].model_version == "rules-v5"
     assert history[0].feedback is None
     assert store.list_recommendations(limit=1, offset=1) == history[1:2]
 
