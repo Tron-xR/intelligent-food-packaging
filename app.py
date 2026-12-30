@@ -9,7 +9,7 @@ import qrcode
 import requests
 import streamlit as st
 
-from app.knowledge_base import MATERIALS
+from app.knowledge_base import COMMODITY_REFERENCE, MATERIALS
 
 API_BASE_URL = os.getenv("FOOD_PACKAGING_API_URL", "http://127.0.0.1:8000").rstrip("/")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/generate")
@@ -37,6 +37,16 @@ STORAGE_OPTIONS = {
     "Ambient (20-28 C)": ("ambient", 25.0),
     "Chilled (2-8 C)": ("chilled", 5.0),
     "Frozen (-18 C or below)": ("frozen", -18.0),
+}
+
+CUSTOM_COMMODITY = "Custom commodity"
+CUSTOM_DEFAULTS: dict[str, Any] = {
+    "name": "",
+    "category": "fresh_produce",
+    "moisture_content_pct": 65.0,
+    "fat_content_pct": 5.0,
+    "ph": 5.5,
+    "respiration_rate_ml_co2_per_kg_hr": 0.0,
 }
 
 TRANSPORT_OPTIONS = {
@@ -161,7 +171,7 @@ def _recommendation_rows(recommendations: list[dict[str, Any]]) -> list[dict[str
         rows.append(
             {
                 "material": recommendation["material"],
-                "confidence": f"{float(recommendation['confidence']):.0%}",
+                "fit_score": f"{float(recommendation['confidence']):.0%}",
                 "OTR": specs["otr_cc_m2_day"],
                 "WVTR": specs["wvtr_g_m2_day"],
                 "thickness_um": specs["thickness_micron"],
@@ -199,6 +209,9 @@ def render_results(
         st.warning("No packaging recommendation was returned for this input.")
         return
 
+    for warning in recommendation_response.get("warnings", []):
+        st.warning(warning)
+
     left, right = st.columns([2.5, 1])
     with left:
         st.subheader("Ranked recommendation matrix")
@@ -210,11 +223,13 @@ def render_results(
         for index, recommendation in enumerate(recommendations, start=1):
             st.markdown(f"#### {index}. {recommendation['material']}")
             st.write(
-                f"Confidence: {float(recommendation['confidence']):.0%} | "
+                f"Fit score: {float(recommendation['confidence']):.0%} | "
                 f"Predicted shelf life: {recommendation['predicted_shelf_life_days']} days"
             )
             st.json(recommendation["specs"])
             st.info(recommendation["explanation"])
+            for source in recommendation.get("sources", []):
+                st.caption(f"Barrier data: {source}")
 
     with right:
         st.subheader("Traceability QR")
@@ -226,9 +241,6 @@ def render_results(
             file_name=f"{request_payload['commodity']['name']}_packaging_qr.png",
             mime="image/png",
         )
-
-    if recommendation_response.get("warnings"):
-        st.warning("; ".join(recommendation_response["warnings"]))
 
     st.subheader("Optional AI explanation")
     if st.button("Generate Ollama narrative", key="generate_ollama"):
@@ -260,8 +272,9 @@ def render_feedback_form(recommendations: list[dict[str, Any]]) -> None:
             "Observed shelf life (days)",
             min_value=0,
             max_value=3650,
-            value=int(recommendations[0]["predicted_shelf_life_days"]),
+            value=None,
             step=1,
+            placeholder="Leave blank if not measured",
         )
         outcome = st.selectbox("Outcome", ["successful", "partial", "unsuccessful"])
         notes = st.text_area("Notes", max_chars=2000)
@@ -271,7 +284,7 @@ def render_feedback_form(recommendations: list[dict[str, Any]]) -> None:
             result = submit_feedback(
                 {
                     "recommendation_id": recommendation_id,
-                    "actual_shelf_life_days": int(actual_shelf_life),
+                    "actual_shelf_life_days": actual_shelf_life,
                     "outcome_rating": outcome,
                     "notes": notes or None,
                 }
@@ -284,10 +297,22 @@ def render_feedback_form(recommendations: list[dict[str, Any]]) -> None:
 
 def main() -> None:
     st.set_page_config(page_title="MoFPI Smart Packaging Engine", layout="wide")
-    st.title("AI-Powered Intelligent Food Packaging Recommendation System")
+    st.title("Intelligent Food Packaging Recommendation System")
     st.caption(
         "Rules-based recommendation with optional local Ollama explanation and traceability QR"
     )
+
+    # Outside the form so the defaults update before the user submits.
+    reference_name = st.selectbox(
+        "Prefill from reference commodity",
+        [CUSTOM_COMMODITY, *(record["name"] for record in COMMODITY_REFERENCE)],
+    )
+    defaults = next(
+        (record for record in COMMODITY_REFERENCE if record["name"] == reference_name),
+        CUSTOM_DEFAULTS,
+    )
+    storage_label = st.selectbox("Storage condition", list(STORAGE_OPTIONS))
+    storage_type, default_storage_temp = STORAGE_OPTIONS[storage_label]
 
     with st.form("packaging_input_form"):
         first, second, third = st.columns(3)
@@ -295,25 +320,68 @@ def main() -> None:
             st.subheader("Commodity")
             commodity_name = st.text_input(
                 "Food commodity",
+                value=defaults["name"],
+                key=f"name_{reference_name}",
                 placeholder="e.g., Guava, paneer, rice",
             )
-            category_label = st.selectbox("Category", list(CATEGORY_OPTIONS))
+            category_label = st.selectbox(
+                "Category",
+                list(CATEGORY_OPTIONS),
+                index=list(CATEGORY_OPTIONS.values()).index(defaults["category"]),
+                key=f"category_{reference_name}",
+            )
             desired_shelf_life = int(
                 st.number_input("Target shelf life (days)", min_value=1, max_value=3650, value=14)
             )
             language = st.selectbox("Explanation language", ["English", "Hindi", "Marathi"])
         with second:
             st.subheader("Physical properties")
-            moisture = float(st.slider("Moisture content (%)", 0.0, 100.0, 65.0))
-            fat_content = float(st.slider("Oil/fat content (%)", 0.0, 100.0, 5.0))
-            ph_level = float(
-                st.number_input("pH", min_value=0.0, max_value=14.0, value=5.5, step=0.1)
+            moisture = float(
+                st.slider(
+                    "Moisture content (%)",
+                    0.0,
+                    100.0,
+                    float(defaults["moisture_content_pct"]),
+                    step=0.1,
+                    key=f"moisture_{reference_name}",
+                )
             )
-            respiration_label = st.selectbox("Respiration rate", list(RESPIRATION_OPTIONS))
+            fat_content = float(
+                st.slider(
+                    "Oil/fat content (%)",
+                    0.0,
+                    100.0,
+                    float(defaults["fat_content_pct"]),
+                    step=0.1,
+                    key=f"fat_{reference_name}",
+                )
+            )
+            ph_level = float(
+                st.number_input(
+                    "pH",
+                    min_value=0.0,
+                    max_value=14.0,
+                    value=float(
+                        CUSTOM_DEFAULTS["ph"] if defaults["ph"] is None else defaults["ph"]
+                    ),
+                    step=0.1,
+                    key=f"ph_{reference_name}",
+                )
+            )
+            if defaults["ph"] is None:
+                st.caption("No reference pH for this commodity; the default is shown.")
+            respiration_options = dict(RESPIRATION_OPTIONS)
+            reference_rate = float(defaults["respiration_rate_ml_co2_per_kg_hr"])
+            if reference_rate > 0:
+                label = f"Reference value ({reference_rate:g} mL CO2/kg-h)"
+                respiration_options = {label: reference_rate, **RESPIRATION_OPTIONS}
+            respiration_label = st.selectbox(
+                "Respiration rate",
+                list(respiration_options),
+                key=f"respiration_{reference_name}",
+            )
         with third:
             st.subheader("Environment and logistics")
-            storage_label = st.selectbox("Storage condition", list(STORAGE_OPTIONS))
-            storage_type, default_storage_temp = STORAGE_OPTIONS[storage_label]
             storage_temp_c = float(
                 st.number_input(
                     "Storage temperature (C)",
@@ -321,6 +389,7 @@ def main() -> None:
                     max_value=60.0,
                     value=default_storage_temp,
                     step=0.5,
+                    key=f"storage_temp_{storage_type}",
                 )
             )
             relative_humidity = float(st.slider("Relative humidity (%)", 0.0, 100.0, 85.0))
@@ -346,7 +415,7 @@ def main() -> None:
                 moisture=moisture,
                 fat_content=fat_content,
                 ph_level=ph_level,
-                respiration=RESPIRATION_OPTIONS[respiration_label],
+                respiration=respiration_options[respiration_label],
                 storage_type=storage_type,
                 storage_temp_c=storage_temp_c,
                 relative_humidity_pct=relative_humidity,

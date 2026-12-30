@@ -4,8 +4,12 @@ WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY app ./app
+COPY app.py ./
 
-RUN python -m pip install --no-cache-dir .
+RUN python -m pip install --no-cache-dir ".[ui]"
+
+ENV FOOD_PACKAGING_DB=/data/recommendations.sqlite3
+VOLUME /data
 
 EXPOSE 8000
 

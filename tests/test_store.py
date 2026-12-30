@@ -1,3 +1,4 @@
+import sqlite3
 from pathlib import Path
 
 import pytest
@@ -60,3 +61,43 @@ def test_sqlite_store_persists_recommendations_and_feedback(tmp_path: Path) -> N
                 outcome_rating=OutcomeRating.PARTIAL,
             )
         )
+
+
+def test_history_filters_by_feedback_and_pages(tmp_path: Path) -> None:
+    store = RecommendationStore(tmp_path / "recommendations.sqlite3")
+    request = make_request()
+    saved = store.record_recommendations(request, recommend(request)).recommendations
+    rated_id = saved[0].recommendation_id
+    assert rated_id is not None
+    store.add_feedback(
+        FeedbackInput(recommendation_id=rated_id, outcome_rating=OutcomeRating.PARTIAL)
+    )
+
+    history = store.list_recommendations(limit=10)
+    assert [item.recommendation for item in history] == saved[::-1]
+    assert history[0].request == request
+    assert history[0].model_version == "rules-v3"
+    assert history[0].feedback is None
+    assert store.list_recommendations(limit=1, offset=1) == history[1:2]
+
+    rated = store.list_recommendations(limit=10, with_feedback=True)
+    assert [item.recommendation.recommendation_id for item in rated] == [rated_id]
+    assert rated[0].feedback is not None
+    assert rated[0].feedback.outcome_rating is OutcomeRating.PARTIAL
+    assert rated[0].feedback.actual_shelf_life_days is None
+
+
+def test_existing_database_gains_model_version_without_losing_rows(tmp_path: Path) -> None:
+    path = tmp_path / "recommendations.sqlite3"
+    request = make_request()
+    RecommendationStore(path).record_recommendations(request, recommend(request))
+    connection = sqlite3.connect(path)
+    connection.execute("ALTER TABLE recommendations DROP COLUMN model_version")
+    connection.commit()
+    connection.close()
+
+    upgraded = RecommendationStore(path)
+
+    history = upgraded.list_recommendations(limit=10)
+    assert len(history) == 3
+    assert all(item.model_version is None for item in history)

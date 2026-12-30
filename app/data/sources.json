@@ -1,0 +1,50 @@
+{
+  "usda_sr_legacy": {
+    "title": "USDA FoodData Central, SR Legacy (April 2018); the number is the FDC ID",
+    "url": "https://fdc.nal.usda.gov/"
+  },
+  "usda_ah66": {
+    "title": "USDA Agriculture Handbook 66, Respiration and Ethylene Production Rates, Table 1",
+    "url": "https://ageconsearch.umn.edu/record/348552/files/ah66rev.pdf"
+  },
+  "ph_list": {
+    "title": "Approximate pH of Foods and Food Products (range midpoint used)",
+    "url": "https://www.webpal.org/SAFE/aaarecovery/2_food_storage/Processing/lacf-phs.htm"
+  },
+  "ca_fruits": {
+    "title": "Kader, A Summary of CA Requirements and Recommendations for Fruits Other Than Pome Fruits",
+    "url": "https://hortscans.ces.ncsu.edu/uploads/a/_/a_summar_51c0797a3903a.pdf"
+  },
+  "ca_vegetables": {
+    "title": "Saltveit, A Summary of CA Requirements and Recommendations for Vegetables",
+    "url": "https://hortscans.ces.ncsu.edu/uploads/a/_/a_summar_51c079fbaf628.pdf"
+  },
+  "ah_perm": {
+    "title": "Oxygen and Water Vapor Permeabilities of the Polymers PE, PP, PET, PLA, TPS and EVOH, Table 2",
+    "url": "https://www.mdpi.com/3043-176x/1/1/4"
+  },
+  "ldpe_wvtr": {
+    "title": "J Food Sci Technol 2014, doi:10.1007/s13197-014-1682-2, Table 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4554610/"
+  },
+  "hernandez": {
+    "title": "Hernandez, Food Packaging Materials, Barrier Properties, and Selection, Table 8.9",
+    "url": "https://www.docenti.unina.it/webdocenti-be/allegati/materiale-didattico/34461617"
+  },
+  "hybrid_paper": {
+    "title": "Redesigning Flexible Food Packaging for the Circular Economy, Polymers 2026, 18(10), 1197",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210668/"
+  },
+  "pudding": {
+    "title": "Sustainable Alternatives in Multilayer Packaging: Storage Stability of Pudding Powder",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12650960/"
+  },
+  "pla_pbat": {
+    "title": "Suitability of PLA/PBAT Blown Films for Chilled and Frozen Food Packaging, Table 2",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7240708/"
+  },
+  "paneer_review": {
+    "title": "Paneer production: A review, PMC3551056, composition table",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3551056/"
+  }
+}

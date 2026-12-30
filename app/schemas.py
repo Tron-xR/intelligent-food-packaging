@@ -87,6 +87,7 @@ class RecommendationOutput(BaseModel):
     sustainability: SustainabilityOutput
     explanation: str
     rule_trace: list[str]
+    sources: list[str] = Field(default_factory=list)
 
 
 class RecommendationResponse(BaseModel):
@@ -118,3 +119,18 @@ class FeedbackResponse(BaseModel):
     outcome_rating: OutcomeRating
     created_at: str
     status: str
+
+
+class FeedbackRecord(BaseModel):
+    actual_shelf_life_days: int | None
+    outcome_rating: OutcomeRating
+    notes: str | None
+    created_at: str
+
+
+class RecommendationRecord(BaseModel):
+    request: RecommendationRequest
+    recommendation: RecommendationOutput
+    model_version: str | None
+    created_at: str
+    feedback: FeedbackRecord | None

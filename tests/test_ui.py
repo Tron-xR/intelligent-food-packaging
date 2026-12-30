@@ -4,6 +4,7 @@ from typing import Any
 from unittest.mock import Mock
 
 from fastapi.testclient import TestClient
+from streamlit.testing.v1 import AppTest
 
 from app.main import app as api_app
 
@@ -60,6 +61,61 @@ def test_fetch_recommendation_uses_configured_api_endpoint(monkeypatch: Any) -> 
     assert result == {"recommendations": [], "warnings": []}
     assert calls == [(f"{ui.API_BASE_URL}/recommend", payload, (5, 30))]
     response.raise_for_status.assert_called_once_with()
+
+
+def field(widgets: Any, label: str) -> Any:
+    return next(widget for widget in widgets if widget.label == label)
+
+
+def open_page(monkeypatch: Any) -> tuple[AppTest, list[dict[str, Any]]]:
+    sent: list[dict[str, Any]] = []
+    api = TestClient(api_app)
+
+    def fake_post(url: str, *, json: dict[str, Any], timeout: tuple[int, int]) -> Any:
+        sent.append(json)
+        return api.post(url.removeprefix(ui.API_BASE_URL), json=json)
+
+    monkeypatch.setattr(ui.requests, "post", fake_post)
+    page = AppTest.from_file(str(Path(__file__).parents[1] / "app.py")).run(timeout=30)
+    return page, sent
+
+
+def test_reference_prefill_and_blank_observed_shelf_life(monkeypatch: Any) -> None:
+    page, sent = open_page(monkeypatch)
+    field(page.selectbox, "Prefill from reference commodity").set_value("Tomato").run(timeout=30)
+    field(page.button, "Generate packaging specification").click().run(timeout=30)
+
+    assert not page.exception
+    assert sent[0]["commodity"] == {
+        "name": "Tomato",
+        "category": "fresh_produce",
+        "moisture_content_pct": 94.5,
+        "fat_content_pct": 0.2,
+        "ph": 4.6,
+        "respiration_rate_ml_co2_per_kg_hr": 7.9,
+    }
+
+    field(page.button, "Save feedback").click().run(timeout=30)
+
+    assert not page.exception
+    assert sent[1]["actual_shelf_life_days"] is None
+    assert any("Feedback recorded" in message.value for message in page.success)
+
+
+def test_ui_submits_the_typed_frozen_temperature(monkeypatch: Any) -> None:
+    page, sent = open_page(monkeypatch)
+    storage = field(page.selectbox, "Storage condition")
+    storage.set_value("Frozen (-18 C or below)").run(timeout=30)
+    temperature = field(page.number_input, "Storage temperature (C)")
+    assert temperature.value == -18.0
+
+    temperature.set_value(-30.0)
+    field(page.text_input, "Food commodity").set_value("Peas")
+    field(page.button, "Generate packaging specification").click().run(timeout=30)
+
+    assert not page.exception
+    assert sent[0]["environment"]["storage_type"] == "frozen"
+    assert sent[0]["environment"]["storage_temp_c"] == -30.0
 
 
 def test_qr_payload_contains_recommendation_traceability() -> None:

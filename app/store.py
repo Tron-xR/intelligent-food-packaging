@@ -11,7 +11,10 @@ from uuid import uuid4
 
 from app.schemas import (
     FeedbackInput,
+    FeedbackRecord,
     FeedbackResponse,
+    RecommendationOutput,
+    RecommendationRecord,
     RecommendationRequest,
     RecommendationResponse,
 )
@@ -99,6 +102,9 @@ class RecommendationStore:
                     ON feedback(recommendation_id);
                 """
             )
+            columns = connection.execute("PRAGMA table_info(recommendations)").fetchall()
+            if "model_version" not in {column[1] for column in columns}:
+                connection.execute("ALTER TABLE recommendations ADD COLUMN model_version TEXT")
 
     def record_recommendations(
         self,
@@ -124,8 +130,9 @@ class RecommendationStore:
                         confidence,
                         predicted_shelf_life_days,
                         response_json,
-                        created_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                        created_at,
+                        model_version
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         recommendation_id,
@@ -136,6 +143,7 @@ class RecommendationStore:
                         persisted.predicted_shelf_life_days,
                         persisted.model_dump_json(),
                         created_at,
+                        response.model_version,
                     ),
                 )
                 persisted_recommendations.append(persisted)
@@ -181,6 +189,44 @@ class RecommendationStore:
             created_at=created_at,
             status="recorded",
         )
+
+    def list_recommendations(
+        self,
+        *,
+        limit: int,
+        offset: int = 0,
+        with_feedback: bool = False,
+    ) -> list[RecommendationRecord]:
+        with self._connection() as connection:
+            rows = connection.execute(
+                """
+                SELECT r.request_json, r.response_json, r.model_version, r.created_at,
+                       f.outcome_rating, f.actual_shelf_life_days, f.notes, f.created_at
+                FROM recommendations AS r
+                LEFT JOIN feedback AS f ON f.recommendation_id = r.recommendation_id
+                WHERE NOT ? OR f.feedback_id IS NOT NULL
+                ORDER BY r.created_at DESC, r.rowid DESC
+                LIMIT ? OFFSET ?
+                """,
+                (with_feedback, limit, offset),
+            ).fetchall()
+        return [
+            RecommendationRecord(
+                request=RecommendationRequest.model_validate_json(row[0]),
+                recommendation=RecommendationOutput.model_validate_json(row[1]),
+                model_version=row[2],
+                created_at=row[3],
+                feedback=None
+                if row[4] is None
+                else FeedbackRecord(
+                    outcome_rating=row[4],
+                    actual_shelf_life_days=row[5],
+                    notes=row[6],
+                    created_at=row[7],
+                ),
+            )
+            for row in rows
+        ]
 
     def recommendation_count(self) -> int:
         with self._connection() as connection:
