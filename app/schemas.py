@@ -88,6 +88,7 @@ class RecommendationOutput(BaseModel):
     explanation: str
     rule_trace: list[str]
     sources: list[str] = Field(default_factory=list)
+    shelf_life_source: str | None = None
 
 
 class RecommendationResponse(BaseModel):

@@ -27,6 +27,10 @@ def test_every_cited_source_exists() -> None:
         for citation in record["sources"].values():
             if citation is not None:
                 assert citation.split(":")[0].split(" ")[0] in SOURCES
+        for shelf_life in record["shelf_life"].values():
+            if shelf_life is not None:
+                assert shelf_life["source"] in SOURCES
+                assert 0 < shelf_life["days"][0] <= shelf_life["days"][1]
     for material in MATERIALS:
         assert set(material["sources"]) <= SOURCES.keys()
         for field in ("otr_cc_m2_day", "wvtr_g_m2_day", "thickness_micron"):

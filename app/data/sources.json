@@ -46,5 +46,13 @@
   "paneer_review": {
     "title": "Paneer production: A review, PMC3551056, composition table",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3551056/"
+  },
+  "fao_storage": {
+    "title": "FAO, storage chapter, recommended temperature, humidity and storage life of fresh produce",
+    "url": "https://www.fao.org/4/y4893e/y4893e06.htm"
+  },
+  "foodkeeper": {
+    "title": "USDA FSIS FoodKeeper (CC0), read from a public copy of the dataset",
+    "url": "https://raw.githubusercontent.com/jelera/food-shelflife-db/master/lib/seeds/ingredients.csv"
   }
 }

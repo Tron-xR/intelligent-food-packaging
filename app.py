@@ -222,12 +222,16 @@ def render_results(
         )
         for index, recommendation in enumerate(recommendations, start=1):
             st.markdown(f"#### {index}. {recommendation['material']}")
+            shortest, longest = recommendation["predicted_shelf_life_range_days"]
             st.write(
                 f"Fit score: {float(recommendation['confidence']):.0%} | "
-                f"Predicted shelf life: {recommendation['predicted_shelf_life_days']} days"
+                f"Predicted shelf life: {recommendation['predicted_shelf_life_days']} days "
+                f"(range {shortest}-{longest})"
             )
             st.json(recommendation["specs"])
             st.info(recommendation["explanation"])
+            shelf_life_source = recommendation.get("shelf_life_source")
+            st.caption(f"Shelf-life data: {shelf_life_source or 'unsourced category estimate'}")
             for source in recommendation.get("sources", []):
                 st.caption(f"Barrier data: {source}")
 

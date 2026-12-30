@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Any
 
@@ -140,6 +141,17 @@ def _storage_warnings(request: RecommendationRequest, category: str) -> list[str
             f"Food-safety risk: moist {category} products are normally kept at 8 °C or below. "
             "Do not rely on the shelf-life estimate unless the product is processed to be "
             "shelf-stable."
+        )
+    reference = _matching_reference(request, category)
+    if (
+        reference is not None
+        and _is_frozen(request)
+        and "frozen" in reference["shelf_life"]
+        and reference["shelf_life"]["frozen"] is None
+    ):
+        warnings.append(
+            f"Freezing is not recommended for {reference['name']}; "
+            "disregard the shelf-life estimate."
         )
     return warnings
 
@@ -395,7 +407,7 @@ def _gas_mix(
         return None
     if not material["map_suitable"]:
         return None
-    reference = find_commodity_reference(request.commodity.name)
+    reference = _matching_reference(request, category)
     if reference is not None and "map_recipe" in reference:
         recipe = reference["map_recipe"]
         if recipe is None:
@@ -409,7 +421,7 @@ def _gas_mix(
     return GasMix(o2_pct=oxygen, co2_pct=carbon_dioxide, n2_pct=nitrogen)
 
 
-def _predicted_shelf_life(
+def _heuristic_shelf_life(
     request: RecommendationRequest,
     category: str,
     candidate: Candidate,
@@ -423,7 +435,7 @@ def _predicted_shelf_life(
         CommodityCategory.OIL_FAT_RICH.value: 45,
         CommodityCategory.READY_TO_EAT.value: 8,
     }
-    # shortcut: uncalibrated heuristic days at -18 °C, replace once expert-reviewed data exists
+    # shortcut: uncalibrated days for foods without sourced data, replace as data is added
     frozen_base_by_category = {
         CommodityCategory.FRESH_PRODUCE.value: 300,
         CommodityCategory.DAIRY.value: 180,
@@ -434,8 +446,7 @@ def _predicted_shelf_life(
         CommodityCategory.READY_TO_EAT.value: 90,
     }
     temperature = request.environment.storage_temp_c
-    # Warmer than -10 °C is not frozen storage, whatever the submitted label says.
-    if request.environment.storage_type is StorageType.FROZEN and temperature <= -10:
+    if _is_frozen(request):
         base = float(frozen_base_by_category[category])
         temperature_factor = min(1.3, 1 + (-18 - temperature) * 0.03)
     else:
@@ -451,6 +462,83 @@ def _predicted_shelf_life(
     transport_factor = max(0.8, 1 - request.environment.transport_duration_hr / 720)
     prediction = base * temperature_factor * humidity_factor * barrier_factor * transport_factor
     return max(1, round(prediction))
+
+
+def _matching_reference(
+    request: RecommendationRequest,
+    category: str,
+) -> dict[str, Any] | None:
+    reference = find_commodity_reference(request.commodity.name)
+    if (
+        reference is None
+        or reference["category"] != category
+        or abs(request.commodity.moisture_content_pct - reference["moisture_content_pct"]) > 20
+    ):
+        return None
+    return reference
+
+
+def _is_frozen(request: RecommendationRequest) -> bool:
+    # Warmer than -10 °C is not frozen storage, whatever the submitted label says.
+    environment = request.environment
+    return environment.storage_type is StorageType.FROZEN and environment.storage_temp_c <= -10
+
+
+def _shelf_life_record(
+    request: RecommendationRequest,
+    category: str,
+) -> dict[str, Any] | None:
+    reference = _matching_reference(request, category)
+    if reference is None:
+        return None
+    records = reference["shelf_life"]
+    if _is_frozen(request):
+        order = ["frozen"]
+    elif request.environment.storage_type is StorageType.AMBIENT:
+        order = ["ambient", "chilled"]
+    else:
+        order = ["chilled", "ambient"]
+    record: dict[str, Any] | None = next((records[key] for key in order if records.get(key)), None)
+    return record
+
+
+def _deterioration_factor(reference_temp: float, temperature: float) -> float:
+    """Relative deterioration rate from the Q10 values in USDA Agriculture Handbook 66."""
+    # Colder than the reference never extends life: chilling-sensitive produce is injured.
+    factor = 1.0
+    for lower, upper, q10 in (
+        (-math.inf, 10, 3.0),
+        (10, 20, 2.5),
+        (20, 30, 2.0),
+        (30, math.inf, 1.5),
+    ):
+        span = min(temperature, upper) - max(reference_temp, lower)
+        if span > 0:
+            factor *= q10 ** (span / 10)
+    return factor
+
+
+def _predicted_shelf_life(
+    request: RecommendationRequest,
+    category: str,
+    candidate: Candidate,
+) -> tuple[int, int, int]:
+    """Return the estimate with its lower and upper bounds, in days."""
+    record = _shelf_life_record(request, category)
+    if record is None:
+        predicted = _heuristic_shelf_life(request, category, candidate)
+        lower = max(1, round(predicted * 0.8))
+        return predicted, lower, max(lower, round(predicted * 1.2))
+    # Sourced figures already assume suitable packaging, so a good fit cannot extend them.
+    factor = min(1.0, 0.7 + min(1.0, candidate.fit) * 0.45)
+    factor *= max(0.8, 1 - request.environment.transport_duration_hr / 720)
+    factor /= _deterioration_factor(record["temp_c"], request.environment.storage_temp_c)
+    low, high = record["days"]
+    return (
+        max(1, round((low + high) / 2 * factor)),
+        max(1, round(low * factor)),
+        max(1, round(high * factor)),
+    )
 
 
 def _explanation(
@@ -504,9 +592,8 @@ def _build_output(
     wvtr_range = candidate.wvtr_range
     thickness_range = candidate.thickness_range
     map_gas_mix = _gas_mix(request, category, material)
-    predicted = _predicted_shelf_life(request, category, candidate)
-    lower = max(1, round(predicted * 0.8))
-    upper = max(lower, round(predicted * 1.2))
+    predicted, lower, upper = _predicted_shelf_life(request, category, candidate)
+    shelf_life_record = _shelf_life_record(request, category)
     confidence = min(
         0.99,
         max(0.35, 0.4 + min(1.0, candidate.fit) * 0.35 + min(0.2, candidate.score * 0.1)),
@@ -538,6 +625,10 @@ def _build_output(
             f"{SOURCES[source]['title']} ({SOURCES[source]['url']})"
             for source in material["sources"]
         ],
+        shelf_life_source=None
+        if shelf_life_record is None
+        else f"{SOURCES[shelf_life_record['source']]['title']} "
+        f"({SOURCES[shelf_life_record['source']]['url']})",
     )
 
 
@@ -593,7 +684,7 @@ def recommend(request: RecommendationRequest) -> RecommendationResponse:
     return RecommendationResponse(
         recommendations=output,
         alternatives=alternatives,
-        model_version="rules-v3",
+        model_version="rules-v4",
         disclaimer=(
             "Decision-support only. Validate the selected packaging, process conditions, "
             "shelf-life claim, and applicable food-safety requirements with a qualified "

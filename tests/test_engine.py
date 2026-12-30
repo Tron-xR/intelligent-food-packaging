@@ -7,6 +7,7 @@ from app.schemas import (
     EnvironmentInput,
     GasMix,
     RecommendationRequest,
+    RecommendationResponse,
     RequirementsInput,
     StorageType,
 )
@@ -263,3 +264,60 @@ def test_gas_mix_uses_the_commodity_recipe() -> None:
 def test_sources_are_cited_and_unverified_materials_are_flagged() -> None:
     for item in recommend(make_request()).recommendations:
         assert bool(item.sources) != ("unverified" in item.explanation)
+
+
+def shelf_life(
+    name: str,
+    category: CommodityCategory,
+    moisture: float,
+    storage: StorageType,
+    temperature: float,
+) -> RecommendationResponse:
+    return recommend(
+        make_request(
+            name=name,
+            category=category,
+            moisture=moisture,
+            storage=storage,
+            temperature=temperature,
+            respiration=0,
+            transport_hours=0,
+        )
+    )
+
+
+def test_sourced_shelf_life_matches_the_reference_at_its_temperature() -> None:
+    rice = shelf_life("Rice", CommodityCategory.DRY_STAPLE, 12, StorageType.AMBIENT, 21)
+    first = rice.recommendations[0]
+    assert first.predicted_shelf_life_days == 730
+    assert first.shelf_life_source is not None
+
+    chicken = shelf_life("Chicken", CommodityCategory.MEAT_POULTRY, 69, StorageType.CHILLED, 4)
+    assert chicken.recommendations[0].predicted_shelf_life_range_days == (1, 2)
+
+    unlisted = recommend(make_request()).recommendations[0]
+    assert unlisted.shelf_life_source is None
+
+
+def test_shelf_life_falls_with_heat_and_never_grows_below_the_reference() -> None:
+    def days(temperature: float) -> int:
+        response = shelf_life(
+            "Lentils", CommodityCategory.DRY_STAPLE, 8, StorageType.AMBIENT, temperature
+        )
+        return response.recommendations[0].predicted_shelf_life_days
+
+    assert days(10) == days(21) == 365
+    assert days(31) == pytest.approx(365 / (2.0**0.9 * 1.5**0.1), abs=1)
+
+
+def test_reference_is_ignored_when_inputs_contradict_it() -> None:
+    dried = shelf_life("Mango", CommodityCategory.FRESH_PRODUCE, 15, StorageType.AMBIENT, 25)
+    assert dried.recommendations[0].shelf_life_source is None
+
+
+def test_freezing_unsuitable_foods_is_flagged() -> None:
+    lettuce = shelf_life("Lettuce", CommodityCategory.FRESH_PRODUCE, 94, StorageType.FROZEN, -18)
+    mango = shelf_life("Mango", CommodityCategory.FRESH_PRODUCE, 83, StorageType.FROZEN, -18)
+
+    assert any("not recommended for Lettuce" in warning for warning in lettuce.warnings)
+    assert not any("Freezing" in warning for warning in mango.warnings)

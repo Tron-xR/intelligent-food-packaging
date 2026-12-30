@@ -20,6 +20,24 @@
         10
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 13,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169910",
       "ph": "ph_list (ripe)",
@@ -37,6 +55,17 @@
     "fat_content_pct": 0.9,
     "ph": 3.7,
     "respiration_rate_ml_co2_per_kg_hr": 17.9,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 7.5,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
     "sources": {
       "composition": "usda_sr_legacy:173044",
       "ph": "ph_list (canned)",
@@ -62,6 +91,24 @@
         5,
         10
       ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          21
+        ],
+        "temp_c": 10,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
     },
     "sources": {
       "composition": "usda_sr_legacy:169926",
@@ -90,6 +137,24 @@
         5
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          28
+        ],
+        "temp_c": 14,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          60,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:173944",
       "ph": "ph_list",
@@ -117,6 +182,24 @@
         10
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          28
+        ],
+        "temp_c": 10,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169124",
       "ph": "ph_list",
@@ -134,6 +217,24 @@
     "fat_content_pct": 0.2,
     "ph": 3.6,
     "respiration_rate_ml_co2_per_kg_hr": 4.7,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          30,
+          180
+        ],
+        "temp_c": 1.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:171688",
       "ph": "ph_list",
@@ -160,6 +261,24 @@
         3
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          56
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          30,
+          30
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:174683",
       "ph": "ph_list (seedless)",
@@ -177,6 +296,24 @@
     "fat_content_pct": 1.2,
     "ph": 3.1,
     "respiration_rate_ml_co2_per_kg_hr": 6.3,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          60,
+          90
+        ],
+        "temp_c": 5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169134",
       "ph": "ph_list",
@@ -202,6 +339,17 @@
         0,
         5
       ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          56,
+          84
+        ],
+        "temp_c": 4.5,
+        "source": "fao_storage"
+      },
+      "frozen": null
     },
     "sources": {
       "composition": "usda_sr_legacy:169097",
@@ -230,6 +378,17 @@
         10
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          30,
+          180
+        ],
+        "temp_c": 11.5,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
     "sources": {
       "composition": "usda_sr_legacy:167746",
       "ph": "ph_list (juice)",
@@ -248,6 +407,24 @@
     "fat_content_pct": 0.4,
     "ph": 4.9,
     "respiration_rate_ml_co2_per_kg_hr": 12.6,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          21,
+          35
+        ],
+        "temp_c": 1.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          360,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169086",
       "ph": "ph_list",
@@ -273,6 +450,24 @@
         15,
         20
       ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          5,
+          7
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          240,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
     },
     "sources": {
       "composition": "usda_sr_legacy:167762",
@@ -301,6 +496,17 @@
         10
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          56
+        ],
+        "temp_c": 8,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
     "sources": {
       "composition": "usda_sr_legacy:171705",
       "ph": "ph_list",
@@ -318,6 +524,24 @@
     "fat_content_pct": 0.1,
     "ph": 5.4,
     "respiration_rate_ml_co2_per_kg_hr": 4.2,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 12.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          360,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:167765",
       "ph": "ph_list",
@@ -344,6 +568,24 @@
         3
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          8,
+          10
+        ],
+        "temp_c": 9,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          60,
+          60
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170457",
       "ph": "ph_list",
@@ -362,6 +604,24 @@
     "ph": 5.7,
     "respiration_rate_ml_co2_per_kg_hr": 8.4,
     "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          150,
+          300
+        ],
+        "temp_c": 8.75,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170026",
       "ph": "ph_list",
@@ -380,6 +640,24 @@
     "ph": 5.5,
     "respiration_rate_ml_co2_per_kg_hr": 3.7,
     "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          30,
+          240
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170000",
       "ph": "ph_list (red)",
@@ -398,6 +676,24 @@
     "ph": 5.8,
     "respiration_rate_ml_co2_per_kg_hr": 12.6,
     "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          180,
+          210
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          30,
+          30
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169230",
       "ph": "ph_list",
@@ -415,6 +711,24 @@
     "fat_content_pct": 0.8,
     "ph": 5.8,
     "respiration_rate_ml_co2_per_kg_hr": 35.0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          180,
+          180
+        ],
+        "temp_c": 13,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          180
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169231",
       "ph": "ph_list",
@@ -432,6 +746,24 @@
     "fat_content_pct": 0.2,
     "ph": 6.0,
     "respiration_rate_ml_co2_per_kg_hr": 47.9,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          10
+        ],
+        "temp_c": 8.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169260",
       "ph": "ph_list (cooked)",
@@ -450,6 +782,24 @@
     "ph": 6.0,
     "respiration_rate_ml_co2_per_kg_hr": 36.3,
     "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          7
+        ],
+        "temp_c": 10,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169228",
       "ph": "ph_list",
@@ -474,6 +824,24 @@
         3,
         4
       ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          21,
+          28
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
     },
     "sources": {
       "composition": "usda_sr_legacy:169986",
@@ -502,6 +870,24 @@
         6
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          150,
+          180
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169975",
       "ph": "ph_list (green)",
@@ -520,6 +906,24 @@
     "ph": 6.1,
     "respiration_rate_ml_co2_per_kg_hr": 16.3,
     "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          210,
+          270
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170393",
       "ph": "ph_list",
@@ -544,6 +948,24 @@
         5,
         10
       ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
     },
     "sources": {
       "composition": "usda_sr_legacy:170379",
@@ -571,6 +993,17 @@
         0,
         0
       ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          10,
+          14
+        ],
+        "temp_c": 11.5,
+        "source": "fao_storage"
+      },
+      "frozen": null
     },
     "sources": {
       "composition": "usda_sr_legacy:168409",
@@ -600,6 +1033,24 @@
         0
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 10,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170427",
       "ph": "ph_list (green)",
@@ -618,6 +1069,24 @@
     "fat_content_pct": 0.4,
     "ph": 6.5,
     "respiration_rate_ml_co2_per_kg_hr": 45.3,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          14
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170419",
       "ph": "ph_list (cooked)",
@@ -645,6 +1114,24 @@
         7
       ]
     },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          10
+        ],
+        "temp_c": 5.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169961",
       "ph": "ph_list (string beans)",
@@ -663,6 +1150,24 @@
     "fat_content_pct": 0.4,
     "ph": 6.2,
     "respiration_rate_ml_co2_per_kg_hr": 57.9,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          10,
+          14
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:168462",
       "ph": "ph_list",
@@ -679,6 +1184,17 @@
     "fat_content_pct": 0.3,
     "ph": 5.9,
     "respiration_rate_ml_co2_per_kg_hr": 20.5,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 1,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
     "sources": {
       "composition": "usda_sr_legacy:169247",
       "ph": "ph_list (romaine)",
@@ -697,6 +1213,24 @@
     "ph": 6.3,
     "respiration_rate_ml_co2_per_kg_hr": 51.1,
     "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          5,
+          7
+        ],
+        "temp_c": 0.75,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169251",
       "ph": "ph_list",
@@ -714,6 +1248,16 @@
     "fat_content_pct": 3.2,
     "ph": 6.6,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "frozen": {
+        "days": [
+          90,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:171265",
       "ph": "ph_list"
@@ -727,6 +1271,24 @@
     "fat_content_pct": 23.5,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          1,
+          1
+        ],
+        "temp_c": 21,
+        "source": "paneer_review"
+      },
+      "chilled": {
+        "days": [
+          3,
+          3
+        ],
+        "temp_c": 4,
+        "source": "paneer_review"
+      }
+    },
     "sources": {
       "composition": "paneer_review: Sachdeva and Singh (1987), 5.8% fat milk",
       "ph": null
@@ -743,6 +1305,24 @@
     "fat_content_pct": 3.2,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          14
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          30,
+          60
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:171284",
       "ph": null
@@ -758,6 +1338,24 @@
     "fat_content_pct": 81.1,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          30,
+          60
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          180,
+          270
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:173410",
       "ph": null
@@ -774,6 +1372,24 @@
     "fat_content_pct": 33.8,
     "ph": 5.9,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          180,
+          180
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          180,
+          180
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170899",
       "ph": "ph_list"
@@ -787,6 +1403,17 @@
     "fat_content_pct": 4.3,
     "ph": 4.9,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          14
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": null
+    },
     "sources": {
       "composition": "usda_sr_legacy:172179",
       "ph": "ph_list"
@@ -802,6 +1429,16 @@
     "fat_content_pct": 26.7,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170876",
       "ph": null
@@ -818,6 +1455,24 @@
     "fat_content_pct": 9.2,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          1,
+          2
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          270,
+          270
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:171474",
       "ph": null
@@ -834,6 +1489,24 @@
     "fat_content_pct": 0.5,
     "ph": 6.8,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          1,
+          3
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          180,
+          540
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:175179",
       "ph": "ph_list"
@@ -847,6 +1520,24 @@
     "fat_content_pct": 13.4,
     "ph": 6.2,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          1,
+          2
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          60,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:175167",
       "ph": "ph_list (boiled)"
@@ -862,6 +1553,24 @@
     "fat_content_pct": 23.4,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          1,
+          2
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          90,
+          120
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:174370",
       "ph": null
@@ -878,6 +1587,24 @@
     "fat_content_pct": 3.3,
     "ph": 5.6,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          14,
+          18
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          90,
+          150
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:174924",
       "ph": "ph_list"
@@ -893,6 +1620,24 @@
     "fat_content_pct": 3.5,
     "ph": 5.7,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          3,
+          5
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          90,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:172688",
       "ph": "ph_list"
@@ -908,6 +1653,24 @@
     "fat_content_pct": 8.6,
     "ph": 6.5,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          90,
+          120
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:172746",
       "ph": "ph_list"
@@ -924,6 +1687,16 @@
     "fat_content_pct": 0.7,
     "ph": 6.3,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          730,
+          730
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169756",
       "ph": "ph_list (cooked)"
@@ -937,6 +1710,16 @@
     "fat_content_pct": 3.2,
     "ph": 6.5,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          365
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169703",
       "ph": "ph_list (cooked)"
@@ -953,6 +1736,16 @@
     "fat_content_pct": 1.0,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169761",
       "ph": null
@@ -968,6 +1761,16 @@
     "fat_content_pct": 2.5,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          90,
+          180
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:168893",
       "ph": null
@@ -984,6 +1787,7 @@
     "fat_content_pct": 1.1,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {},
     "sources": {
       "composition": "usda_sr_legacy:168933",
       "ph": null
@@ -999,6 +1803,7 @@
     "fat_content_pct": 3.9,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {},
     "sources": {
       "composition": "usda_sr_legacy:170290",
       "ph": null
@@ -1014,6 +1819,16 @@
     "fat_content_pct": 1.1,
     "ph": 6.6,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          365
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:172420",
       "ph": "ph_list (cooked)"
@@ -1030,6 +1845,16 @@
     "fat_content_pct": 6.0,
     "ph": 6.6,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          730
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:173756",
       "ph": "ph_list"
@@ -1045,6 +1870,16 @@
     "fat_content_pct": 100.0,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:171413",
       "ph": null
@@ -1058,6 +1893,16 @@
     "fat_content_pct": 100.0,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:172337",
       "ph": null
@@ -1071,6 +1916,16 @@
     "fat_content_pct": 100.0,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          365
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:171017",
       "ph": null
@@ -1087,6 +1942,24 @@
     "fat_content_pct": 99.5,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "chilled": {
+        "days": [
+          365,
+          730
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:173412",
       "ph": null
@@ -1103,6 +1976,32 @@
     "fat_content_pct": 49.2,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          28,
+          28
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "chilled": {
+        "days": [
+          360,
+          360
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          720,
+          720
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:172430",
       "ph": null
@@ -1118,6 +2017,24 @@
     "fat_content_pct": 43.9,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          365
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170162",
       "ph": null
@@ -1133,6 +2050,32 @@
     "fat_content_pct": 49.9,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          120,
+          120
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "chilled": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          300,
+          300
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:170567",
       "ph": null
@@ -1148,6 +2091,16 @@
     "fat_content_pct": 34.0,
     "ph": null,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          60,
+          60
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {
       "composition": "usda_sr_legacy:169677",
       "ph": null
@@ -1164,6 +2117,24 @@
     "fat_content_pct": 8,
     "ph": 5.8,
     "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          3,
+          4
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          60,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
     "sources": {}
   }
 ]

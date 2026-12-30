@@ -126,8 +126,10 @@ Reference data lives in `app/data/`. Each commodity and material lists its sourc
 
 - Commodity moisture and fat come from USDA FoodData Central. Respiration comes from USDA Agriculture Handbook 66, converted from mg to mL CO2, mostly at 10 °C.
 - Gas-mix recipes are midpoints of published controlled-atmosphere storage ranges. `"map_recipe": null` means no recipe is recommended or the evidence is inconclusive. Produce without the field uses a generic, unsourced rule.
+- Shelf life comes from FAO storage tables for fresh produce and USDA FoodKeeper for most other foods. Warmer storage shortens it using the Q10 values in USDA Agriculture Handbook 66; colder storage never extends it. FoodKeeper describes home storage after purchase, so meat and fish figures are short.
+- Foods without a `shelf_life` record, and inputs that contradict the reference, use an unsourced category estimate. The response field `shelf_life_source` is then `null`.
 - OTR is at about 23 °C and WVTR at 38 °C/90% RH. Each material's `barrier_basis` gives the test conditions and any scaling.
-- Micro-perforated LDPE, paper laminate, the ready-to-eat meal profile, and all shelf-life baselines and rule thresholds are still unsourced estimates. So are material thickness ranges, cost tiers and compatibility flags.
+- Micro-perforated LDPE, paper laminate, the ready-to-eat meal composition, and all rule thresholds are still unsourced estimates. So are material thickness ranges, cost tiers and compatibility flags.
 
 The material ranges and rule thresholds are an engineering starting point for product development, not validated commercial specifications. Before using a recommendation for procurement, shelf-life claims, or food-safety decisions, have a qualified packaging or food-safety professional review the material data, process conditions, testing methods, and applicable regulations. Do not expose this service as a certified replacement for expert or regulatory review.
 
