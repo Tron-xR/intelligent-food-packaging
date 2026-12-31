@@ -1,92 +1,2178 @@
 [
   {
-    "name": "Tomato",
-    "aliases": ["tomatoes"],
+    "name": "Mango",
+    "aliases": [
+      "mangoes",
+      "mangos"
+    ],
     "category": "fresh_produce",
-    "moisture_content_pct": 94.5,
-    "fat_content_pct": 0.2,
-    "ph": 4.3,
-    "respiration_rate_ml_co2_per_kg_hr": 15
+    "moisture_content_pct": 83.5,
+    "fat_content_pct": 0.4,
+    "ph": 4.1,
+    "respiration_rate_ml_co2_per_kg_hr": 18.4,
+    "map_recipe": {
+      "o2_pct": [
+        3,
+        5
+      ],
+      "co2_pct": [
+        5,
+        10
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 13,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 10,
+    "sources": {
+      "composition": "usda_sr_legacy:169910",
+      "ph": "ph_list (ripe)",
+      "respiration": "usda_ah66: 35 mg/kg/h at 10 °C",
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Guava",
+    "aliases": [
+      "guavas"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 80.8,
+    "fat_content_pct": 0.9,
+    "ph": 3.7,
+    "respiration_rate_ml_co2_per_kg_hr": 17.9,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 7.5,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
+    "lowest_safe_temp_c": 4.5,
+    "sources": {
+      "composition": "usda_sr_legacy:173044",
+      "ph": "ph_list (canned)",
+      "respiration": "usda_ah66: 34 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Papaya",
+    "aliases": [
+      "papayas"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 88.1,
+    "fat_content_pct": 0.3,
+    "ph": 5.6,
+    "respiration_rate_ml_co2_per_kg_hr": 10.3,
+    "map_recipe": {
+      "o2_pct": [
+        3,
+        5
+      ],
+      "co2_pct": [
+        5,
+        10
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          21
+        ],
+        "temp_c": 10,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 7,
+    "sources": {
+      "composition": "usda_sr_legacy:169926",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 19 mg/kg/h at 15 °C",
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
+    }
   },
   {
     "name": "Banana",
-    "aliases": ["bananas"],
+    "aliases": [
+      "bananas"
+    ],
     "category": "fresh_produce",
-    "moisture_content_pct": 75,
+    "moisture_content_pct": 74.9,
     "fat_content_pct": 0.3,
-    "ph": 5.5,
-    "respiration_rate_ml_co2_per_kg_hr": 12
+    "ph": 4.8,
+    "respiration_rate_ml_co2_per_kg_hr": 42.1,
+    "map_recipe": {
+      "o2_pct": [
+        2,
+        5
+      ],
+      "co2_pct": [
+        2,
+        5
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          28
+        ],
+        "temp_c": 14,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          60,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 11.5,
+    "sources": {
+      "composition": "usda_sr_legacy:173944",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 80 mg/kg/h at 10 °C",
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
+    }
   },
   {
-    "name": "Leafy greens",
-    "aliases": ["spinach", "lettuce"],
+    "name": "Pineapple",
+    "aliases": [
+      "pineapples"
+    ],
     "category": "fresh_produce",
-    "moisture_content_pct": 92,
+    "moisture_content_pct": 86.0,
+    "fat_content_pct": 0.1,
+    "ph": 3.6,
+    "respiration_rate_ml_co2_per_kg_hr": 3.2,
+    "map_recipe": {
+      "o2_pct": [
+        2,
+        5
+      ],
+      "co2_pct": [
+        5,
+        10
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          28
+        ],
+        "temp_c": 10,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 7,
+    "sources": {
+      "composition": "usda_sr_legacy:169124",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 6 mg/kg/h at 10 °C",
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Apple",
+    "aliases": [
+      "apples"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 85.6,
     "fat_content_pct": 0.2,
+    "ph": 3.6,
+    "respiration_rate_ml_co2_per_kg_hr": 4.7,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          30,
+          180
+        ],
+        "temp_c": 1.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:171688",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 9 mg/kg/h at 10 °C"
+    }
+  },
+  {
+    "name": "Grape",
+    "aliases": [
+      "grapes"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 80.5,
+    "fat_content_pct": 0.2,
+    "ph": 3.4,
+    "respiration_rate_ml_co2_per_kg_hr": 6.8,
+    "map_recipe": {
+      "o2_pct": [
+        2,
+        5
+      ],
+      "co2_pct": [
+        1,
+        3
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          56
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          30,
+          30
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:174683",
+      "ph": "ph_list (seedless)",
+      "respiration": "usda_ah66: 13 mg/kg/h at 10 °C",
+      "map_recipe": "ca_fruits"
+    }
+  },
+  {
+    "name": "Pomegranate",
+    "aliases": [
+      "pomegranates"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 77.9,
+    "fat_content_pct": 1.2,
+    "ph": 3.1,
+    "respiration_rate_ml_co2_per_kg_hr": 6.3,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          60,
+          90
+        ],
+        "temp_c": 5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 4.5,
+    "sources": {
+      "composition": "usda_sr_legacy:169134",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 12 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Orange",
+    "aliases": [
+      "oranges"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 86.8,
+    "fat_content_pct": 0.1,
+    "ph": 4.0,
+    "respiration_rate_ml_co2_per_kg_hr": 4.2,
+    "map_recipe": {
+      "o2_pct": [
+        5,
+        10
+      ],
+      "co2_pct": [
+        0,
+        5
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          56,
+          84
+        ],
+        "temp_c": 4.5,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
+    "lowest_safe_temp_c": 3,
+    "sources": {
+      "composition": "usda_sr_legacy:169097",
+      "ph": "ph_list (Florida)",
+      "respiration": "usda_ah66: 8 mg/kg/h at 10 °C",
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Lemon",
+    "aliases": [
+      "lemons"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 89.0,
+    "fat_content_pct": 0.3,
+    "ph": 2.3,
+    "respiration_rate_ml_co2_per_kg_hr": 5.8,
+    "map_recipe": {
+      "o2_pct": [
+        5,
+        10
+      ],
+      "co2_pct": [
+        0,
+        10
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          30,
+          180
+        ],
+        "temp_c": 11.5,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
+    "lowest_safe_temp_c": 11,
+    "sources": {
+      "composition": "usda_sr_legacy:167746",
+      "ph": "ph_list (juice)",
+      "respiration": "usda_ah66: 11 mg/kg/h at 10 °C",
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Litchi",
+    "aliases": [
+      "lychee",
+      "litchis"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 81.8,
+    "fat_content_pct": 0.4,
+    "ph": 4.9,
+    "respiration_rate_ml_co2_per_kg_hr": 12.6,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          21,
+          35
+        ],
+        "temp_c": 1.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          360,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 3,
+    "sources": {
+      "composition": "usda_sr_legacy:169086",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 24 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Strawberry",
+    "aliases": [
+      "strawberries"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 91.0,
+    "fat_content_pct": 0.3,
+    "ph": 3.5,
+    "respiration_rate_ml_co2_per_kg_hr": 39.5,
+    "map_recipe": {
+      "o2_pct": [
+        5,
+        10
+      ],
+      "co2_pct": [
+        15,
+        20
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          5,
+          7
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          240,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:167762",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 75 mg/kg/h at 10 °C",
+      "map_recipe": "ca_fruits"
+    }
+  },
+  {
+    "name": "Avocado",
+    "aliases": [
+      "avocados"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 73.2,
+    "fat_content_pct": 14.7,
+    "ph": 6.4,
+    "respiration_rate_ml_co2_per_kg_hr": 55.3,
+    "map_recipe": {
+      "o2_pct": [
+        2,
+        5
+      ],
+      "co2_pct": [
+        3,
+        10
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          56
+        ],
+        "temp_c": 8,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
+    "lowest_safe_temp_c": 4.5,
+    "sources": {
+      "composition": "usda_sr_legacy:171705",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 105 mg/kg/h at 10 °C",
+      "map_recipe": "ca_fruits",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Watermelon",
+    "aliases": [
+      "watermelons"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 91.5,
+    "fat_content_pct": 0.1,
+    "ph": 5.4,
+    "respiration_rate_ml_co2_per_kg_hr": 4.2,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 12.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          360,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 4.5,
+    "sources": {
+      "composition": "usda_sr_legacy:167765",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 8 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Tomato",
+    "aliases": [
+      "tomatoes"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 94.5,
+    "fat_content_pct": 0.2,
+    "ph": 4.6,
+    "respiration_rate_ml_co2_per_kg_hr": 7.9,
+    "map_recipe": {
+      "o2_pct": [
+        3,
+        5
+      ],
+      "co2_pct": [
+        2,
+        3
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          8,
+          10
+        ],
+        "temp_c": 9,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          60,
+          60
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 7,
+    "sources": {
+      "composition": "usda_sr_legacy:170457",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 15 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Potato",
+    "aliases": [
+      "potatoes"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 79.2,
+    "fat_content_pct": 0.1,
+    "ph": 5.7,
+    "respiration_rate_ml_co2_per_kg_hr": 8.4,
+    "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          150,
+          300
+        ],
+        "temp_c": 8.75,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 3,
+    "sources": {
+      "composition": "usda_sr_legacy:170026",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 16 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Onion",
+    "aliases": [
+      "onions"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 89.1,
+    "fat_content_pct": 0.1,
+    "ph": 5.5,
+    "respiration_rate_ml_co2_per_kg_hr": 3.7,
+    "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          30,
+          240
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:170000",
+      "ph": "ph_list (red)",
+      "respiration": "usda_ah66: 7 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables"
+    }
+  },
+  {
+    "name": "Garlic",
+    "aliases": [
+      "garlic bulbs"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 58.6,
+    "fat_content_pct": 0.5,
+    "ph": 5.8,
+    "respiration_rate_ml_co2_per_kg_hr": 12.6,
+    "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          180,
+          210
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          30,
+          30
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:169230",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 24 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables"
+    }
+  },
+  {
+    "name": "Ginger",
+    "aliases": [
+      "ginger root"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 78.9,
+    "fat_content_pct": 0.8,
+    "ph": 5.8,
+    "respiration_rate_ml_co2_per_kg_hr": 35.0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          180,
+          180
+        ],
+        "temp_c": 13,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          180
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 7,
+    "sources": {
+      "composition": "usda_sr_legacy:169231",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 63 mg/kg/h at 20 °C",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Okra",
+    "aliases": [
+      "bhindi",
+      "ladyfinger"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 89.6,
+    "fat_content_pct": 0.2,
+    "ph": 6.0,
+    "respiration_rate_ml_co2_per_kg_hr": 47.9,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          10
+        ],
+        "temp_c": 8.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 7,
+    "sources": {
+      "composition": "usda_sr_legacy:169260",
+      "ph": "ph_list (cooked)",
+      "respiration": "usda_ah66: 91 mg/kg/h at 10 °C",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Eggplant",
+    "aliases": [
+      "brinjal",
+      "aubergine"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 92.3,
+    "fat_content_pct": 0.2,
+    "ph": 6.0,
+    "respiration_rate_ml_co2_per_kg_hr": 36.3,
+    "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          7
+        ],
+        "temp_c": 10,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 7,
+    "sources": {
+      "composition": "usda_sr_legacy:169228",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 69 mg/kg/h at 12.5 °C",
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Cauliflower",
+    "aliases": [],
+    "category": "fresh_produce",
+    "moisture_content_pct": 92.1,
+    "fat_content_pct": 0.3,
+    "ph": 5.6,
+    "respiration_rate_ml_co2_per_kg_hr": 17.9,
+    "map_recipe": {
+      "o2_pct": [
+        2,
+        3
+      ],
+      "co2_pct": [
+        3,
+        4
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          21,
+          28
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:169986",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 34 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables"
+    }
+  },
+  {
+    "name": "Cabbage",
+    "aliases": [
+      "cabbages"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 92.2,
+    "fat_content_pct": 0.1,
+    "ph": 6.1,
+    "respiration_rate_ml_co2_per_kg_hr": 9.5,
+    "map_recipe": {
+      "o2_pct": [
+        2,
+        3
+      ],
+      "co2_pct": [
+        3,
+        6
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          150,
+          180
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:169975",
+      "ph": "ph_list (green)",
+      "respiration": "usda_ah66: 18 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables"
+    }
+  },
+  {
+    "name": "Carrot",
+    "aliases": [
+      "carrots"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 88.3,
+    "fat_content_pct": 0.2,
+    "ph": 6.1,
+    "respiration_rate_ml_co2_per_kg_hr": 16.3,
+    "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          210,
+          270
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:170393",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 31 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables"
+    }
+  },
+  {
+    "name": "Broccoli",
+    "aliases": [],
+    "category": "fresh_produce",
+    "moisture_content_pct": 89.3,
+    "fat_content_pct": 0.4,
+    "ph": 6.4,
+    "respiration_rate_ml_co2_per_kg_hr": 42.6,
+    "map_recipe": {
+      "o2_pct": [
+        1,
+        2
+      ],
+      "co2_pct": [
+        5,
+        10
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:170379",
+      "ph": "ph_list (cooked)",
+      "respiration": "usda_ah66: 81 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables"
+    }
+  },
+  {
+    "name": "Cucumber",
+    "aliases": [
+      "cucumbers"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 95.2,
+    "fat_content_pct": 0.1,
+    "ph": 5.5,
+    "respiration_rate_ml_co2_per_kg_hr": 13.7,
+    "map_recipe": {
+      "o2_pct": [
+        1,
+        4
+      ],
+      "co2_pct": [
+        0,
+        0
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          10,
+          14
+        ],
+        "temp_c": 11.5,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
+    "lowest_safe_temp_c": 7,
+    "sources": {
+      "composition": "usda_sr_legacy:168409",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 26 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Bell pepper",
+    "aliases": [
+      "capsicum",
+      "sweet pepper"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 93.9,
+    "fat_content_pct": 0.2,
+    "ph": 5.6,
+    "respiration_rate_ml_co2_per_kg_hr": 6.3,
+    "map_recipe": {
+      "o2_pct": [
+        2,
+        5
+      ],
+      "co2_pct": [
+        0,
+        0
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 10,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 7,
+    "sources": {
+      "composition": "usda_sr_legacy:170427",
+      "ph": "ph_list (green)",
+      "respiration": "usda_ah66: 12 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Green peas",
+    "aliases": [
+      "peas",
+      "garden peas"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 78.9,
+    "fat_content_pct": 0.4,
+    "ph": 6.5,
+    "respiration_rate_ml_co2_per_kg_hr": 45.3,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          14
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:170419",
+      "ph": "ph_list (cooked)",
+      "respiration": "usda_ah66: 86 mg/kg/h at 10 °C"
+    }
+  },
+  {
+    "name": "Green beans",
+    "aliases": [
+      "snap beans",
+      "french beans"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 90.3,
+    "fat_content_pct": 0.2,
+    "ph": 5.6,
+    "respiration_rate_ml_co2_per_kg_hr": 30.5,
+    "map_recipe": {
+      "o2_pct": [
+        2,
+        3
+      ],
+      "co2_pct": [
+        4,
+        7
+      ]
+    },
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          10
+        ],
+        "temp_c": 5.5,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "lowest_safe_temp_c": 7,
+    "sources": {
+      "composition": "usda_sr_legacy:169961",
+      "ph": "ph_list (string beans)",
+      "respiration": "usda_ah66: 58 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables",
+      "lowest_safe_temp": "usda_ah66"
+    }
+  },
+  {
+    "name": "Spinach",
+    "aliases": [
+      "leafy greens",
+      "palak"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 91.4,
+    "fat_content_pct": 0.4,
     "ph": 6.2,
-    "respiration_rate_ml_co2_per_kg_hr": 18
+    "respiration_rate_ml_co2_per_kg_hr": 57.9,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          10,
+          14
+        ],
+        "temp_c": 0,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:168462",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 110 mg/kg/h at 10 °C"
+    }
+  },
+  {
+    "name": "Lettuce",
+    "aliases": [
+      "romaine lettuce"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 94.6,
+    "fat_content_pct": 0.3,
+    "ph": 5.9,
+    "respiration_rate_ml_co2_per_kg_hr": 20.5,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          21
+        ],
+        "temp_c": 1,
+        "source": "fao_storage"
+      },
+      "frozen": null
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:169247",
+      "ph": "ph_list (romaine)",
+      "respiration": "usda_ah66: 39 mg/kg/h at 10 °C"
+    }
+  },
+  {
+    "name": "Mushroom",
+    "aliases": [
+      "mushrooms",
+      "button mushroom"
+    ],
+    "category": "fresh_produce",
+    "moisture_content_pct": 92.5,
+    "fat_content_pct": 0.3,
+    "ph": 6.3,
+    "respiration_rate_ml_co2_per_kg_hr": 51.1,
+    "map_recipe": null,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          5,
+          7
+        ],
+        "temp_c": 0.75,
+        "source": "fao_storage"
+      },
+      "frozen": {
+        "days": [
+          300,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:169251",
+      "ph": "ph_list",
+      "respiration": "usda_ah66: 97 mg/kg/h at 10 °C",
+      "map_recipe": "ca_vegetables"
+    }
   },
   {
     "name": "Milk",
-    "aliases": ["whole milk"],
+    "aliases": [
+      "whole milk"
+    ],
     "category": "dairy",
-    "moisture_content_pct": 87,
-    "fat_content_pct": 3.5,
+    "moisture_content_pct": 88.1,
+    "fat_content_pct": 3.2,
     "ph": 6.6,
-    "respiration_rate_ml_co2_per_kg_hr": 0
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "frozen": {
+        "days": [
+          90,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:171265",
+      "ph": "ph_list"
+    }
+  },
+  {
+    "name": "Paneer",
+    "aliases": [],
+    "category": "dairy",
+    "moisture_content_pct": 54.1,
+    "fat_content_pct": 23.5,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          1,
+          1
+        ],
+        "temp_c": 21,
+        "source": "paneer_review"
+      },
+      "chilled": {
+        "days": [
+          3,
+          3
+        ],
+        "temp_c": 4,
+        "source": "paneer_review"
+      }
+    },
+    "sources": {
+      "composition": "paneer_review: Sachdeva and Singh (1987), 5.8% fat milk",
+      "ph": null
+    }
+  },
+  {
+    "name": "Yogurt",
+    "aliases": [
+      "curd",
+      "dahi"
+    ],
+    "category": "dairy",
+    "moisture_content_pct": 87.9,
+    "fat_content_pct": 3.2,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          7,
+          14
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          30,
+          60
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:171284",
+      "ph": null
+    }
+  },
+  {
+    "name": "Butter",
+    "aliases": [
+      "salted butter"
+    ],
+    "category": "dairy",
+    "moisture_content_pct": 16.2,
+    "fat_content_pct": 81.1,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          30,
+          60
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          180,
+          270
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:173410",
+      "ph": null
+    }
+  },
+  {
+    "name": "Cheddar cheese",
+    "aliases": [
+      "cheese",
+      "cheddar"
+    ],
+    "category": "dairy",
+    "moisture_content_pct": 36.1,
+    "fat_content_pct": 33.8,
+    "ph": 5.9,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          180,
+          180
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          180,
+          180
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:170899",
+      "ph": "ph_list"
+    }
+  },
+  {
+    "name": "Cottage cheese",
+    "aliases": [],
+    "category": "dairy",
+    "moisture_content_pct": 79.8,
+    "fat_content_pct": 4.3,
+    "ph": 4.9,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          14,
+          14
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": null
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:172179",
+      "ph": "ph_list"
+    }
+  },
+  {
+    "name": "Milk powder",
+    "aliases": [
+      "whole milk powder"
+    ],
+    "category": "dairy",
+    "moisture_content_pct": 2.5,
+    "fat_content_pct": 26.7,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:170876",
+      "ph": null
+    }
   },
   {
     "name": "Chicken",
-    "aliases": ["poultry"],
+    "aliases": [
+      "poultry",
+      "chicken breast"
+    ],
     "category": "meat_poultry",
-    "moisture_content_pct": 75,
-    "fat_content_pct": 5,
-    "ph": 5.8,
-    "respiration_rate_ml_co2_per_kg_hr": 0
+    "moisture_content_pct": 69.5,
+    "fat_content_pct": 9.2,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          1,
+          2
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          270,
+          270
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:171474",
+      "ph": null
+    }
+  },
+  {
+    "name": "Shrimp",
+    "aliases": [
+      "prawn",
+      "prawns"
+    ],
+    "category": "meat_poultry",
+    "moisture_content_pct": 78.5,
+    "fat_content_pct": 0.5,
+    "ph": 6.8,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          1,
+          3
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          180,
+          540
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:175179",
+      "ph": "ph_list"
+    }
+  },
+  {
+    "name": "Salmon",
+    "aliases": [],
+    "category": "meat_poultry",
+    "moisture_content_pct": 64.9,
+    "fat_content_pct": 13.4,
+    "ph": 6.2,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          1,
+          2
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          60,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:175167",
+      "ph": "ph_list (boiled)"
+    }
+  },
+  {
+    "name": "Lamb",
+    "aliases": [
+      "ground lamb"
+    ],
+    "category": "meat_poultry",
+    "moisture_content_pct": 59.5,
+    "fat_content_pct": 23.4,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          1,
+          2
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          90,
+          120
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:174370",
+      "ph": null
+    }
   },
   {
     "name": "Bread",
-    "aliases": ["bakery bread"],
+    "aliases": [
+      "white bread",
+      "bakery bread"
+    ],
     "category": "bakery",
-    "moisture_content_pct": 35,
-    "fat_content_pct": 4,
-    "ph": 5.4,
-    "respiration_rate_ml_co2_per_kg_hr": 0
+    "moisture_content_pct": 36.4,
+    "fat_content_pct": 3.3,
+    "ph": 5.6,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          14,
+          18
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          90,
+          150
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:174924",
+      "ph": "ph_list"
+    }
+  },
+  {
+    "name": "Whole wheat bread",
+    "aliases": [
+      "brown bread"
+    ],
+    "category": "bakery",
+    "moisture_content_pct": 39.0,
+    "fat_content_pct": 3.5,
+    "ph": 5.7,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          3,
+          5
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          90,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:172688",
+      "ph": "ph_list"
+    }
+  },
+  {
+    "name": "Crackers",
+    "aliases": [
+      "saltine crackers"
+    ],
+    "category": "bakery",
+    "moisture_content_pct": 5.0,
+    "fat_content_pct": 8.6,
+    "ph": 6.5,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          90,
+          120
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:172746",
+      "ph": "ph_list"
+    }
   },
   {
     "name": "Rice",
-    "aliases": ["paddy rice", "milled rice"],
+    "aliases": [
+      "milled rice",
+      "white rice"
+    ],
     "category": "dry_staple",
-    "moisture_content_pct": 14,
-    "fat_content_pct": 0.8,
+    "moisture_content_pct": 11.6,
+    "fat_content_pct": 0.7,
+    "ph": 6.3,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          730,
+          730
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:169756",
+      "ph": "ph_list (cooked)"
+    }
+  },
+  {
+    "name": "Brown rice",
+    "aliases": [],
+    "category": "dry_staple",
+    "moisture_content_pct": 11.8,
+    "fat_content_pct": 3.2,
     "ph": 6.5,
-    "respiration_rate_ml_co2_per_kg_hr": 0
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          365
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:169703",
+      "ph": "ph_list (cooked)"
+    }
   },
   {
     "name": "Wheat flour",
-    "aliases": ["flour"],
+    "aliases": [
+      "flour",
+      "maida"
+    ],
     "category": "dry_staple",
-    "moisture_content_pct": 13,
-    "fat_content_pct": 1.2,
-    "ph": 6.2,
-    "respiration_rate_ml_co2_per_kg_hr": 0
+    "moisture_content_pct": 11.9,
+    "fat_content_pct": 1.0,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:169761",
+      "ph": null
+    }
+  },
+  {
+    "name": "Whole wheat flour",
+    "aliases": [
+      "atta"
+    ],
+    "category": "dry_staple",
+    "moisture_content_pct": 10.7,
+    "fat_content_pct": 2.5,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          90,
+          180
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:168893",
+      "ph": null
+    }
+  },
+  {
+    "name": "Semolina",
+    "aliases": [
+      "suji",
+      "rava"
+    ],
+    "category": "dry_staple",
+    "moisture_content_pct": 12.7,
+    "fat_content_pct": 1.1,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {},
+    "sources": {
+      "composition": "usda_sr_legacy:168933",
+      "ph": null
+    }
+  },
+  {
+    "name": "Maize flour",
+    "aliases": [
+      "corn flour"
+    ],
+    "category": "dry_staple",
+    "moisture_content_pct": 10.9,
+    "fat_content_pct": 3.9,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {},
+    "sources": {
+      "composition": "usda_sr_legacy:170290",
+      "ph": null
+    }
+  },
+  {
+    "name": "Lentils",
+    "aliases": [
+      "masoor dal"
+    ],
+    "category": "dry_staple",
+    "moisture_content_pct": 8.3,
+    "fat_content_pct": 1.1,
+    "ph": 6.6,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          365
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:172420",
+      "ph": "ph_list (cooked)"
+    }
+  },
+  {
+    "name": "Chickpeas",
+    "aliases": [
+      "chana",
+      "gram"
+    ],
+    "category": "dry_staple",
+    "moisture_content_pct": 7.7,
+    "fat_content_pct": 6.0,
+    "ph": 6.6,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          730
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:173756",
+      "ph": "ph_list"
+    }
   },
   {
     "name": "Olive oil",
-    "aliases": ["oil"],
+    "aliases": [
+      "oil"
+    ],
     "category": "oil_fat_rich",
-    "moisture_content_pct": 0.1,
-    "fat_content_pct": 100,
-    "ph": 4.5,
-    "respiration_rate_ml_co2_per_kg_hr": 0
+    "moisture_content_pct": 0.0,
+    "fat_content_pct": 100.0,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:171413",
+      "ph": null
+    }
+  },
+  {
+    "name": "Mustard oil",
+    "aliases": [],
+    "category": "oil_fat_rich",
+    "moisture_content_pct": 0.0,
+    "fat_content_pct": 100.0,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:172337",
+      "ph": null
+    }
+  },
+  {
+    "name": "Sunflower oil",
+    "aliases": [],
+    "category": "oil_fat_rich",
+    "moisture_content_pct": 0.0,
+    "fat_content_pct": 100.0,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          365
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:171017",
+      "ph": null
+    }
+  },
+  {
+    "name": "Ghee",
+    "aliases": [
+      "butter oil",
+      "clarified butter"
+    ],
+    "category": "oil_fat_rich",
+    "moisture_content_pct": 0.2,
+    "fat_content_pct": 99.5,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          180,
+          240
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "chilled": {
+        "days": [
+          365,
+          730
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:173412",
+      "ph": null
+    }
+  },
+  {
+    "name": "Peanuts",
+    "aliases": [
+      "groundnuts",
+      "peanut"
+    ],
+    "category": "oil_fat_rich",
+    "moisture_content_pct": 6.5,
+    "fat_content_pct": 49.2,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          28,
+          28
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "chilled": {
+        "days": [
+          360,
+          360
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          720,
+          720
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:172430",
+      "ph": null
+    }
+  },
+  {
+    "name": "Cashew nuts",
+    "aliases": [
+      "cashews"
+    ],
+    "category": "oil_fat_rich",
+    "moisture_content_pct": 5.2,
+    "fat_content_pct": 43.9,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          365,
+          365
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          180,
+          360
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:170162",
+      "ph": null
+    }
+  },
+  {
+    "name": "Almonds",
+    "aliases": [
+      "almond"
+    ],
+    "category": "oil_fat_rich",
+    "moisture_content_pct": 4.4,
+    "fat_content_pct": 49.9,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          120,
+          120
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      },
+      "chilled": {
+        "days": [
+          240,
+          240
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          300,
+          300
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:170567",
+      "ph": null
+    }
+  },
+  {
+    "name": "Potato chips",
+    "aliases": [
+      "potato crisps"
+    ],
+    "category": "oil_fat_rich",
+    "moisture_content_pct": 1.9,
+    "fat_content_pct": 34.0,
+    "ph": null,
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "ambient": {
+        "days": [
+          60,
+          60
+        ],
+        "temp_c": 21,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {
+      "composition": "usda_sr_legacy:169677",
+      "ph": null
+    }
   },
   {
     "name": "Ready-to-eat meal",
-    "aliases": ["rte meal", "prepared meal"],
+    "aliases": [
+      "rte meal",
+      "prepared meal"
+    ],
     "category": "ready_to_eat",
     "moisture_content_pct": 70,
     "fat_content_pct": 8,
     "ph": 5.8,
-    "respiration_rate_ml_co2_per_kg_hr": 0
+    "respiration_rate_ml_co2_per_kg_hr": 0,
+    "shelf_life": {
+      "chilled": {
+        "days": [
+          3,
+          4
+        ],
+        "temp_c": 4,
+        "source": "foodkeeper"
+      },
+      "frozen": {
+        "days": [
+          60,
+          90
+        ],
+        "temp_c": -18,
+        "source": "foodkeeper"
+      }
+    },
+    "sources": {}
   }
 ]

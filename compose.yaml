@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    image: intelligent-food-packaging
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - packaging-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ui:
+    image: intelligent-food-packaging
+    # Reuse the image that the api service builds.
+    pull_policy: never
+    command: ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.headless=true"]
+    environment:
+      FOOD_PACKAGING_API_URL: http://api:8000
+      OLLAMA_URL: http://host.docker.internal:11434/api/generate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  packaging-data:

@@ -1,101 +1,109 @@
 # Intelligent Food Packaging Recommendation
 
-An AI-oriented decision-support service for selecting food packaging materials and specifications from commodity properties, shelf-life goals, storage conditions, and transport requirements.
+Recommends food packaging materials and specifications from a food's properties, target shelf life, storage conditions and transport. Every result shows its reasoning, warnings and data sources.
 
-The initial implementation is a transparent rules-based MVP. It ranks material families, returns OTR/WVTR/thickness bands, estimates shelf life, proposes a controlled-atmosphere gas mix for respiring produce when applicable, tags sustainability attributes, and explains every result. It is deliberately designed so a learned ranking or shelf-life model can be added without replacing the API contract.
+Created and maintained by [Tron-xR](https://github.com/Tron-xR).
 
-## Current capabilities
+> **Decision support only.** The rules and several material values have not been expert-reviewed. Have a qualified packaging or food-safety professional check any result before commercial use.
 
-- Validates the documented commodity, requirements, and environment payload.
-- Applies category, respiration, moisture, fat, pH, storage, shelf-life, humidity, and transport rules.
-- Filters an editable JSON packaging-material knowledge base by storage compatibility and barrier fit.
-- Returns up to three ranked recommendations with alternatives, confidence, specifications, sustainability tags, and a rule trace.
-- Estimates a shelf-life point and range using an explainable heuristic.
-- Returns warnings for contradictory inputs and reduced-confidence nearest matches.
-- Persists each recommendation and accepts one outcome record per recommendation through `POST /feedback`.
-- Exposes `/health`, `POST /recommend`, and `POST /feedback` through FastAPI.
-- Provides a Streamlit client that submits the validated payload to the API, displays the ranked matrix, generates traceability QR codes, records feedback, and can optionally use a local Ollama model for an explanation.
-- Includes API, engine, boundary, persistence, and regression tests plus GitHub Actions CI.
+## Features
+
+- Ranks up to three packaging materials with OTR, WVTR and thickness ranges, a fit score and alternatives.
+- Estimates shelf life with a day range, and suggests a gas mix for fresh produce where suitable.
+- Warns about missed shelf-life targets, unsafe temperatures, chilling injury and contradictory inputs.
+- Prefills the form from 63 reference commodities.
+- Creates traceability QR codes, saves recommendations and records pilot outcomes.
+- Optionally explains results in English, Hindi or Marathi through a local Ollama model.
 
 ## Quick start
 
-Requires Python 3.11 or newer.
+Requires Python 3.11 or newer. On Windows, use `py` instead of `python` if needed.
 
 ```bash
-python -m venv .venv
 python -m pip install -e ".[dev,ui]"
 python -m uvicorn app.main:app --reload
 ```
 
-On Windows, replace `python` with `py` when needed.
-
-The API is available at `http://127.0.0.1:8000`, with interactive documentation at `http://127.0.0.1:8000/docs`.
-
-Run the Streamlit client in a second terminal:
+In a second terminal:
 
 ```bash
 python -m streamlit run app.py
 ```
 
-The UI reads `FOOD_PACKAGING_API_URL` when it needs a different API address. Its optional Ollama integration reads `OLLAMA_URL` and `OLLAMA_MODEL`; the rules-based API remains usable when Ollama is offline.
+If Streamlit asks for an email on first run, press Enter to skip it.
 
-## Example request
+- App: `http://localhost:8501`
+- API documentation: `http://127.0.0.1:8000/docs`
 
-```bash
-curl -X POST http://127.0.0.1:8000/recommend \
-  -H "Content-Type: application/json" \
-  -d '{
-    "commodity": {
-      "name": "Tomato",
-      "category": "fresh_produce",
-      "moisture_content_pct": 94.5,
-      "fat_content_pct": 0.2,
-      "ph": 4.3,
-      "respiration_rate_ml_co2_per_kg_hr": 15
-    },
-    "requirements": {"desired_shelf_life_days": 14},
-    "environment": {
-      "storage_type": "chilled",
-      "storage_temp_c": 8,
-      "relative_humidity_pct": 90,
-      "transport_mode": "refrigerated_truck",
-      "transport_duration_hr": 24
-    }
-  }'
-```
-
-Every returned recommendation includes a `recommendation_id`. Submit a later outcome with:
+### Docker
 
 ```bash
-curl -X POST http://127.0.0.1:8000/feedback \
-  -H "Content-Type: application/json" \
-  -d '{
-    "recommendation_id": "replace-with-a-returned-id",
-    "actual_shelf_life_days": 13,
-    "outcome_rating": "successful",
-    "notes": "Pilot result recorded by the packaging team."
-  }'
+docker compose build api
+docker compose up -d
 ```
 
-The default store is `app/data/recommendations.sqlite3`. Set `FOOD_PACKAGING_DB` to use a different SQLite path; tests use an in-memory database.
+This runs the API and app and keeps the database in a named volume. Both ports are bound to localhost because the API has no authentication. Add it before exposing the service.
+
+## API
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Service status |
+| `POST /recommend` | Get and save recommendations |
+| `POST /feedback` | Record one outcome per recommendation |
+| `GET /recommendations` | Read history; supports `limit`, `offset` and `with_feedback=true` |
+
+Example body for `POST /recommend`:
+
+```json
+{
+  "commodity": {
+    "name": "Tomato",
+    "category": "fresh_produce",
+    "moisture_content_pct": 94.5,
+    "fat_content_pct": 0.2,
+    "ph": 4.6,
+    "respiration_rate_ml_co2_per_kg_hr": 7.9
+  },
+  "requirements": {"desired_shelf_life_days": 7},
+  "environment": {
+    "storage_type": "chilled",
+    "storage_temp_c": 8,
+    "relative_humidity_pct": 90,
+    "transport_mode": "refrigerated_truck",
+    "transport_duration_hr": 24
+  }
+}
+```
+
+The response field `confidence` is a rule-fit score, not a probability.
+
+## Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `FOOD_PACKAGING_DB` | `app/data/recommendations.sqlite3` | SQLite path |
+| `FOOD_PACKAGING_API_URL` | `http://127.0.0.1:8000` | API address used by the app |
+| `OLLAMA_URL` | `http://127.0.0.1:11434/api/generate` | Ollama endpoint |
+| `OLLAMA_MODEL` | `qwen3-coder` | Ollama model |
 
 ## Project layout
 
 ```text
 app/
-  data/                 Editable material and commodity reference data
-  engine.py             Rules, matching, ranking, explanations, estimates
-  knowledge_base.py     JSON loading and reference lookup
-  store.py              SQLite recommendation and feedback persistence
-  main.py               FastAPI application and endpoints
-  schemas.py            Request and response contracts
-app.py                  Streamlit client for the recommendation API
-tests/                  API and engine tests
- 00_README.md            Original design-document index
- 01–07_*.md              Architecture, data flow, agent, data, roadmap, evaluation docs
+  data/               Commodity, material and source data
+  engine.py           Rules, ranking, estimates and explanations
+  knowledge_base.py   Data loading and lookup
+  main.py             API endpoints
+  schemas.py          Request and response models
+  store.py            SQLite storage
+app.py                Streamlit app
+tests/                Automated tests
 ```
 
-## Verify the project
+Design documents are indexed in [00_README.md](00_README.md).
+
+## Checks
 
 ```bash
 python -m pytest -q
@@ -103,14 +111,21 @@ python -m ruff check .
 python -m mypy app
 ```
 
-## Data and safety
+## Data and limits
 
-The material ranges and rule thresholds are an engineering starting point for product development, not validated commercial specifications. Before using a recommendation for procurement, shelf-life claims, or food-safety decisions, have a qualified packaging or food-safety professional review the material data, process conditions, testing methods, and applicable regulations. Do not expose this service as a certified replacement for expert or regulatory review.
+Records in `app/data/` cite their sources through `sources.json`.
 
-## Next development slices
+- **Composition and respiration:** USDA FoodData Central and USDA Agriculture Handbook 66. Respiration is converted from mg to mL CO2, mostly at 10 °C.
+- **Shelf life:** FAO storage tables for produce and USDA FoodKeeper for most other foods. Warmer storage shortens it using Handbook 66 Q10 values; colder storage never extends it. FoodKeeper describes home storage, so meat and fish figures are short.
+- **Missing or contradictory data:** the engine uses an unsourced category estimate, and `shelf_life_source` is `null`.
+- **Gas mixes:** midpoints of published storage ranges. `"map_recipe": null` means none is advised or the evidence is inconclusive. Produce without the field uses a generic, unsourced rule.
+- **Chilling injury:** `lowest_safe_temp_c` is the lower end of the Handbook 66 limit.
+- **Barrier values:** OTR is at about 23 °C and WVTR at 38 °C/90% RH. See each material's `barrier_basis` for test conditions and scaling.
+- **Still unsourced:** micro-perforated LDPE and paper laminate barrier values, the ready-to-eat meal composition, all rule thresholds, and material thickness ranges, cost tiers and compatibility flags.
 
-1. Replace the seed knowledge base with versioned, expert-reviewed reference data.
-2. Add retrieval endpoints for recommendation history and feedback analytics.
-3. Add a calibrated shelf-life model trained on literature and pilot outcomes.
-4. Add a material-ranking model as a re-ranking layer over the hard rule filters.
-5. Add authenticated recommendation history and feedback analytics to the web dashboard.
+## Roadmap
+
+1. Expert review of the data and rules, with agreed test cases in CI.
+2. Supplier data for the unverified materials.
+3. Pilot outcomes, then a calibrated shelf-life and ranking model.
+4. Authentication and a feedback dashboard.

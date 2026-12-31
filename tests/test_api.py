@@ -37,7 +37,7 @@ def test_recommendation_endpoint_returns_ranked_results() -> None:
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["model_version"] == "rules-v1"
+    assert payload["model_version"] == "rules-v5"
     assert len(payload["recommendations"]) >= 3
     assert all(item["recommendation_id"] for item in payload["recommendations"])
     assert (
@@ -83,6 +83,16 @@ def test_feedback_is_linked_to_a_saved_recommendation() -> None:
     assert feedback_response.status_code == 201
     assert feedback_response.json()["recommendation_id"] == recommendation_id
     assert feedback_response.json()["status"] == "recorded"
+
+    history = client.get("/recommendations", params={"with_feedback": True}).json()
+    saved = next(
+        item
+        for item in history
+        if item["recommendation"]["recommendation_id"] == recommendation_id
+    )
+    assert saved["request"]["commodity"]["name"] == "Rice"
+    assert saved["feedback"]["actual_shelf_life_days"] == 28
+    assert client.get("/recommendations", params={"limit": 501}).status_code == 422
 
     duplicate_response = client.post(
         "/feedback",

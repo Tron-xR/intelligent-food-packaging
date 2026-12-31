@@ -17,3 +17,11 @@ jobs:
       - run: ruff check .
       - run: mypy app
       - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build api
+      - run: docker compose up -d --wait
+      - run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:8501/_stcore/health

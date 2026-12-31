@@ -1,12 +1,13 @@
 from typing import Annotated, cast
 
-from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi import Depends, FastAPI, HTTPException, Query, status
 
 from app import __version__
 from app.engine import recommend
 from app.schemas import (
     FeedbackInput,
     FeedbackResponse,
+    RecommendationRecord,
     RecommendationRequest,
     RecommendationResponse,
 )
@@ -42,6 +43,16 @@ def recommend_packaging(
 ) -> RecommendationResponse:
     response = recommend(payload)
     return store.record_recommendations(payload, response)
+
+
+@app.get("/recommendations", response_model=list[RecommendationRecord])
+def list_recommendations(
+    store: StoreDependency,
+    limit: Annotated[int, Query(ge=1, le=500)] = 50,
+    offset: Annotated[int, Query(ge=0, le=2**63 - 1)] = 0,
+    with_feedback: bool = False,
+) -> list[RecommendationRecord]:
+    return store.list_recommendations(limit=limit, offset=offset, with_feedback=with_feedback)
 
 
 @app.post("/feedback", response_model=FeedbackResponse, status_code=status.HTTP_201_CREATED)

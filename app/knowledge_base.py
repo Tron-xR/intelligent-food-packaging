@@ -5,14 +5,14 @@ from typing import Any
 DATA_DIRECTORY = Path(__file__).parent / "data"
 
 
-def _load_records(file_name: str) -> list[dict[str, Any]]:
+def _load(file_name: str) -> Any:
     with (DATA_DIRECTORY / file_name).open(encoding="utf-8") as file:
-        records: list[dict[str, Any]] = json.load(file)
-    return records
+        return json.load(file)
 
 
-MATERIALS: list[dict[str, Any]] = _load_records("materials.json")
-COMMODITY_REFERENCE: list[dict[str, Any]] = _load_records("commodities.json")
+MATERIALS: list[dict[str, Any]] = _load("materials.json")
+COMMODITY_REFERENCE: list[dict[str, Any]] = _load("commodities.json")
+SOURCES: dict[str, dict[str, str]] = _load("sources.json")
 
 
 def find_commodity_reference(name: str) -> dict[str, Any] | None:
