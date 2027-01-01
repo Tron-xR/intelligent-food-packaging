@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -37,7 +38,7 @@ def test_recommendation_endpoint_returns_ranked_results() -> None:
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["model_version"] == "rules-v5"
+    assert payload["model_version"] == "rules-v6"
     assert len(payload["recommendations"]) >= 3
     assert all(item["recommendation_id"] for item in payload["recommendations"])
     assert (
@@ -139,3 +140,18 @@ def test_invalid_input_is_rejected() -> None:
     )
 
     assert response.status_code == 422
+
+
+def test_api_key_protects_everything_except_health(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("FOOD_PACKAGING_API_KEY", "test-key")
+
+    assert client.get("/health").status_code == 200
+    for method, path in (
+        ("GET", "/recommendations"),
+        ("POST", "/recommend"),
+        ("POST", "/feedback"),
+    ):
+        assert client.request(method, path).status_code == 401
+        wrong = client.request(method, path, headers={"X-API-Key": "wrong"})
+        assert wrong.status_code == 401
+    assert client.get("/recommendations", headers={"X-API-Key": "test-key"}).status_code == 200

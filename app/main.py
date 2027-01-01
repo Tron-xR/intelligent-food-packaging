@@ -1,6 +1,10 @@
+import hmac
+import logging
+import os
 from typing import Annotated, cast
 
 from fastapi import Depends, FastAPI, HTTPException, Query, status
+from fastapi.security import APIKeyHeader
 
 from app import __version__
 from app.engine import recommend
@@ -12,6 +16,30 @@ from app.schemas import (
     RecommendationResponse,
 )
 from app.store import FeedbackConflictError, RecommendationNotFoundError, RecommendationStore
+
+API_KEY_VARIABLE = "FOOD_PACKAGING_API_KEY"
+
+if not os.getenv(API_KEY_VARIABLE):
+    logging.getLogger("uvicorn.error").warning(
+        "%s is not set: the API is open to anyone who can reach it.", API_KEY_VARIABLE
+    )
+
+
+# shortcut: one shared key, switch to per-user accounts when users need separate history
+def require_api_key(
+    provided: Annotated[
+        str | None, Depends(APIKeyHeader(name="X-API-Key", auto_error=False))
+    ],
+) -> None:
+    expected = os.getenv(API_KEY_VARIABLE)
+    if expected and not hmac.compare_digest((provided or "").encode(), expected.encode()):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="A valid X-API-Key header is required.",
+        )
+
+
+PROTECTED = [Depends(require_api_key)]
 
 app = FastAPI(
     title="Intelligent Food Packaging Recommendation API",
@@ -36,7 +64,7 @@ def health() -> dict[str, str]:
     return {"status": "ok", "version": __version__}
 
 
-@app.post("/recommend", response_model=RecommendationResponse)
+@app.post("/recommend", response_model=RecommendationResponse, dependencies=PROTECTED)
 def recommend_packaging(
     payload: RecommendationRequest,
     store: StoreDependency,
@@ -45,7 +73,9 @@ def recommend_packaging(
     return store.record_recommendations(payload, response)
 
 
-@app.get("/recommendations", response_model=list[RecommendationRecord])
+@app.get(
+    "/recommendations", response_model=list[RecommendationRecord], dependencies=PROTECTED
+)
 def list_recommendations(
     store: StoreDependency,
     limit: Annotated[int, Query(ge=1, le=500)] = 50,
@@ -55,7 +85,12 @@ def list_recommendations(
     return store.list_recommendations(limit=limit, offset=offset, with_feedback=with_feedback)
 
 
-@app.post("/feedback", response_model=FeedbackResponse, status_code=status.HTTP_201_CREATED)
+@app.post(
+    "/feedback",
+    response_model=FeedbackResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=PROTECTED,
+)
 def record_feedback(
     payload: FeedbackInput,
     store: StoreDependency,

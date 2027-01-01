@@ -37,12 +37,18 @@ If Streamlit asks for an email on first run, press Enter to skip it.
 
 ### Docker
 
+Copy `.env.example` to `.env` and set both values first.
+
 ```bash
 docker compose build api
 docker compose up -d
 ```
 
-This runs the API and app and keeps the database in a named volume. Both ports are bound to localhost because the API has no authentication. Add it before exposing the service.
+This runs the API and app and keeps the database in a named volume. Both ports are bound to localhost.
+
+### Hosting it publicly
+
+Set `FOOD_PACKAGING_API_KEY` and `FOOD_PACKAGING_UI_PASSWORD` to long random values, and put the app behind an HTTPS reverse proxy that limits sign-in attempts. Without these variables, the API and app are open to anyone who can reach them. Everyone shares one password and one key; there are no separate user accounts.
 
 ## API
 
@@ -76,6 +82,8 @@ Example body for `POST /recommend`:
 }
 ```
 
+When `FOOD_PACKAGING_API_KEY` is set, send it in the `X-API-Key` header. Only `/health` and the documentation pages stay open.
+
 The response field `confidence` is a rule-fit score, not a probability.
 
 ## Configuration
@@ -84,6 +92,8 @@ The response field `confidence` is a rule-fit score, not a probability.
 |---|---|---|
 | `FOOD_PACKAGING_DB` | `app/data/recommendations.sqlite3` | SQLite path |
 | `FOOD_PACKAGING_API_URL` | `http://127.0.0.1:8000` | API address used by the app |
+| `FOOD_PACKAGING_API_KEY` | none | Key required by the API and sent by the app |
+| `FOOD_PACKAGING_UI_PASSWORD` | none | Password required to open the app |
 | `OLLAMA_URL` | `http://127.0.0.1:11434/api/generate` | Ollama endpoint |
 | `OLLAMA_MODEL` | `qwen3-coder` | Ollama model |
 
@@ -97,6 +107,7 @@ app/
   main.py             API endpoints
   schemas.py          Request and response models
   store.py            SQLite storage
+  validation.py       Expert review sheet and pilot report
 app.py                Streamlit app
 tests/                Automated tests
 ```
@@ -121,11 +132,14 @@ Records in `app/data/` cite their sources through `sources.json`.
 - **Gas mixes:** midpoints of published storage ranges. `"map_recipe": null` means none is advised or the evidence is inconclusive. Produce without the field uses a generic, unsourced rule.
 - **Chilling injury:** `lowest_safe_temp_c` is the lower end of the Handbook 66 limit.
 - **Barrier values:** OTR is at about 23 °C and WVTR at 38 °C/90% RH. See each material's `barrier_basis` for test conditions and scaling.
-- **Still unsourced:** micro-perforated LDPE and paper laminate barrier values, the ready-to-eat meal composition, all rule thresholds, and material thickness ranges, cost tiers and compatibility flags.
+- **Made-to-order film:** the hole count sets the OTR of micro-perforated LDPE. Its upper limit was measured on a different perforated polymer.
+- **Still unsourced:** the ready-to-eat meal composition, all barrier and scoring thresholds, and material thickness ranges, cost tiers and compatibility flags.
 
 ## Roadmap
 
+See [08_Expert_Review_and_Pilot.md](08_Expert_Review_and_Pilot.md) for the first three.
+
 1. Expert review of the data and rules, with agreed test cases in CI.
-2. Supplier data for the unverified materials.
+2. Supplier datasheets for the chosen materials.
 3. Pilot outcomes, then a calibrated shelf-life and ranking model.
-4. Authentication and a feedback dashboard.
+4. Separate user accounts and a feedback dashboard.
