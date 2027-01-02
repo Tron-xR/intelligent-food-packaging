@@ -123,6 +123,19 @@ def submit_feedback(payload: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+def fetch_open_recommendations() -> list[dict[str, Any]]:
+    """Return saved recommendations that have no outcome yet, newest first."""
+    # shortcut: looks at the newest 500 only, add paging when a pilot outlives them
+    response = requests.get(
+        f"{API_BASE_URL}/recommendations",
+        params={"limit": 500},
+        headers={"X-API-Key": API_KEY},
+        timeout=(5, 30),
+    )
+    response.raise_for_status()
+    return [record for record in response.json() if record["feedback"] is None]
+
+
 def generate_qr(payload: dict[str, Any]) -> bytes:
     code = qrcode.QRCode(version=1, box_size=5, border=2)
     code.add_data(json.dumps(payload, ensure_ascii=False))
@@ -261,20 +274,42 @@ def render_results(
         except ValueError as error:
             st.error(f"Ollama returned invalid data: {error}")
 
-    render_feedback_form(recommendations)
-
-
-def render_feedback_form(recommendations: list[dict[str, Any]]) -> None:
-    recommendation_ids = [item["recommendation_id"] for item in recommendations]
-    labels = {
-        item["recommendation_id"]: f"{item['material']} ({item['recommendation_id'][:8]})"
-        for item in recommendations
-    }
     st.subheader("Record pilot outcome")
-    with st.form("feedback_form"):
+    render_feedback_form(
+        "feedback_form",
+        {
+            item["recommendation_id"]: f"{item['material']} ({item['recommendation_id'][:8]})"
+            for item in recommendations
+        },
+    )
+
+
+def render_saved_feedback() -> None:
+    if not st.toggle("Record an outcome for an earlier recommendation"):
+        return
+    try:
+        records = fetch_open_recommendations()
+    except (requests.RequestException, ValueError) as error:
+        st.error(f"Saved recommendations are unavailable: {error}")
+        return
+    if not records:
+        st.info("No saved recommendation is waiting for an outcome.")
+        return
+    labels = {}
+    for record in records:
+        item = record["recommendation"]
+        labels[item["recommendation_id"]] = (
+            f"{record['created_at'][:10]} {record['request']['commodity']['name']}: "
+            f"{item['material']} ({item['recommendation_id'][:8]})"
+        )
+    render_feedback_form("saved_feedback_form", labels)
+
+
+def render_feedback_form(key: str, labels: dict[str, str]) -> None:
+    with st.form(key):
         recommendation_id = st.selectbox(
             "Recommendation",
-            options=recommendation_ids,
+            options=list(labels),
             format_func=lambda value: labels[value],
         )
         actual_shelf_life = st.number_input(
@@ -466,6 +501,7 @@ def main() -> None:
             recommendation_response,
             str(st.session_state.get("report_language", "English")),
         )
+    render_saved_feedback()
 
 
 if __name__ == "__main__":

@@ -77,7 +77,13 @@ def open_page(monkeypatch: Any) -> tuple[AppTest, list[dict[str, Any]]]:
         sent.append(json)
         return api.post(url.removeprefix(ui.API_BASE_URL), json=json, headers=headers)
 
+    def fake_get(
+        url: str, *, params: dict[str, Any], headers: dict[str, str], timeout: Any
+    ) -> Any:
+        return api.get(url.removeprefix(ui.API_BASE_URL), params=params, headers=headers)
+
     monkeypatch.setattr(ui.requests, "post", fake_post)
+    monkeypatch.setattr(ui.requests, "get", fake_get)
     page = AppTest.from_file(str(Path(__file__).parents[1] / "app.py")).run(timeout=30)
     return page, sent
 
@@ -102,6 +108,26 @@ def test_reference_prefill_and_blank_observed_shelf_life(monkeypatch: Any) -> No
     assert not page.exception
     assert sent[1]["actual_shelf_life_days"] is None
     assert any("Feedback recorded" in message.value for message in page.success)
+
+
+def test_outcome_can_be_recorded_in_a_later_session(monkeypatch: Any) -> None:
+    saved = TestClient(api_app).post("/recommend", json=sample_payload()).json()
+    saved_id = saved["recommendations"][0]["recommendation_id"]
+    page, sent = open_page(monkeypatch)
+    field(page.toggle, "Record an outcome for an earlier recommendation").set_value(True).run(
+        timeout=30
+    )
+    field(page.selectbox, "Recommendation").set_value(saved_id)
+    field(page.number_input, "Observed shelf life (days)").set_value(8)
+    field(page.button, "Save feedback").click().run(timeout=30)
+
+    assert not page.exception
+    assert sent[0]["recommendation_id"] == saved_id
+    assert sent[0]["actual_shelf_life_days"] == 8
+    assert any("Feedback recorded" in message.value for message in page.success)
+    assert saved_id not in {
+        record["recommendation"]["recommendation_id"] for record in ui.fetch_open_recommendations()
+    }
 
 
 def test_ui_submits_the_typed_frozen_temperature(monkeypatch: Any) -> None:

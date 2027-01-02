@@ -49,7 +49,7 @@ Published measurements now back every material, but they are not a supplier's sp
 3. Generate a recommendation for the real storage conditions and keep its ID.
 4. Pack at least three replicates in the recommended material and three in the current packaging. Log temperature and humidity throughout.
 5. Check the packs on a fixed schedule. Never taste food to judge its safety.
-6. Save one outcome per recommendation in the app, with observed days and notes.
+6. Save one outcome per recommendation in the app, with observed days and notes. Turn on **Record an outcome for an earlier recommendation** to find the saved one.
 7. Run `python -m app.validation report` for prediction error, bias and range coverage.
 
 ## 8.5 When to start machine learning
