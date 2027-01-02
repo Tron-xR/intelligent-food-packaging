@@ -44,7 +44,7 @@ Published measurements now back every material, but they are not a supplier's sp
 
 ## 8.4 Pilot
 
-1. Choose 3-5 foods with an expert. Start with low-risk foods such as rice or whole produce. Meat, dairy and ready-to-eat food need laboratory microbiology and a food-safety professional.
+1. Choose 3-5 foods with an expert. Start with low-risk, short-lived foods such as whole tomatoes; dry foods such as rice take more than a year. Meat, dairy and ready-to-eat food need laboratory microbiology and a food-safety professional.
 2. Before starting, write down what ends shelf life for each food, such as weight loss, mould, texture or a microbial limit.
 3. Generate a recommendation for the real storage conditions and keep its ID.
 4. Pack at least three replicates in the recommended material and three in the current packaging. Log temperature and humidity throughout.
