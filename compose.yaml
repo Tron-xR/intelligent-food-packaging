@@ -4,6 +4,8 @@ services:
     image: intelligent-food-packaging
     ports:
       - "127.0.0.1:8000:8000"
+    environment:
+      FOOD_PACKAGING_API_KEY: ${FOOD_PACKAGING_API_KEY:?Copy .env.example to .env and set it}
     volumes:
       - packaging-data:/data
     healthcheck:
@@ -19,6 +21,8 @@ services:
     command: ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.headless=true"]
     environment:
       FOOD_PACKAGING_API_URL: http://api:8000
+      FOOD_PACKAGING_API_KEY: ${FOOD_PACKAGING_API_KEY:?Copy .env.example to .env and set it}
+      FOOD_PACKAGING_UI_PASSWORD: ${FOOD_PACKAGING_UI_PASSWORD:?Copy .env.example to .env and set it}
       OLLAMA_URL: http://host.docker.internal:11434/api/generate
     extra_hosts:
       - "host.docker.internal:host-gateway"

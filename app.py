@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import hmac
 import json
 import os
+import time
 from io import BytesIO
 from typing import Any
 
@@ -12,6 +14,7 @@ import streamlit as st
 from app.knowledge_base import COMMODITY_REFERENCE, MATERIALS
 
 API_BASE_URL = os.getenv("FOOD_PACKAGING_API_URL", "http://127.0.0.1:8000").rstrip("/")
+API_KEY = os.getenv("FOOD_PACKAGING_API_KEY", "")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/generate")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3-coder")
 
@@ -96,6 +99,7 @@ def fetch_recommendation(payload: dict[str, Any]) -> dict[str, Any]:
     response = requests.post(
         f"{API_BASE_URL}/recommend",
         json=payload,
+        headers={"X-API-Key": API_KEY},
         timeout=(5, 30),
     )
     response.raise_for_status()
@@ -109,6 +113,7 @@ def submit_feedback(payload: dict[str, Any]) -> dict[str, Any]:
     response = requests.post(
         f"{API_BASE_URL}/feedback",
         json=payload,
+        headers={"X-API-Key": API_KEY},
         timeout=(5, 30),
     )
     response.raise_for_status()
@@ -299,12 +304,30 @@ def render_feedback_form(recommendations: list[dict[str, Any]]) -> None:
             st.success(f"Feedback recorded as {result['feedback_id']}.")
 
 
+def signed_in() -> bool:
+    password = os.getenv("FOOD_PACKAGING_UI_PASSWORD")
+    if not password or st.session_state.get("signed_in"):
+        return True
+    with st.form("sign_in"):
+        entered = st.text_input("Password", type="password")
+        submitted = st.form_submit_button("Sign in", type="primary")
+    if submitted:
+        if hmac.compare_digest(entered.encode(), password.encode()):
+            st.session_state["signed_in"] = True
+            st.rerun()
+        time.sleep(1)
+        st.error("Incorrect password.")
+    return False
+
+
 def main() -> None:
     st.set_page_config(page_title="MoFPI Smart Packaging Engine", layout="wide")
     st.title("Intelligent Food Packaging Recommendation System")
     st.caption(
         "Rules-based recommendation with optional local Ollama explanation and traceability QR"
     )
+    if not signed_in():
+        return
 
     # Outside the form so the defaults update before the user submits.
     reference_name = st.selectbox(

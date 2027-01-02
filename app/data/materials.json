@@ -40,12 +40,12 @@
     "name": "Micro-perforated LDPE film",
     "material_type": "breathable polyolefin",
     "otr_cc_m2_day": {
-      "min": 3000,
-      "max": 15000
+      "min": 2500,
+      "max": 131900
     },
     "wvtr_g_m2_day": {
-      "min": 5,
-      "max": 40
+      "min": 5.8,
+      "max": 19
     },
     "thickness_micron": {
       "min": 30,
@@ -64,8 +64,13 @@
     "oxidation_compatible": false,
     "map_suitable": true,
     "respiration_preference": "high",
-    "sources": [],
-    "barrier_basis": "Unverified seed values. No usable open source was found."
+    "sources": [
+      "ah_perm",
+      "ldpe_wvtr",
+      "microperf_otr",
+      "microperf_wvtr"
+    ],
+    "barrier_basis": "Film minimum is plain LDPE at 80 µm. The OTR maximum was measured at 25 °C on a 600 holes/m² PBS/PBAT film; holes, not the polymer, control it. WVTR is plain LDPE at 30-80 µm because perforation added under 1% water vapor flux. Order the hole count to meet the target OTR."
   },
   {
     "id": "hdpe_film",
@@ -281,34 +286,36 @@
   },
   {
     "id": "paper_laminate",
-    "name": "Paper-based laminate",
-    "material_type": "paper laminate",
+    "name": "Paper/EVOH/PE laminate",
+    "material_type": "high-barrier paper laminate",
     "otr_cc_m2_day": {
-      "min": 10,
-      "max": 500
+      "min": 0.51,
+      "max": 17.4
     },
     "wvtr_g_m2_day": {
-      "min": 1,
-      "max": 15
+      "min": 1.09,
+      "max": 1.36
     },
     "thickness_micron": {
-      "min": 180,
-      "max": 350
+      "min": 118,
+      "max": 127
     },
     "sealability": "low",
-    "recyclable": true,
+    "recyclable": false,
     "biodegradable": false,
-    "cost_tier": "medium",
+    "cost_tier": "high",
     "storage_compatibility": [
       "ambient",
       "chilled"
     ],
     "freezer_grade": false,
-    "respiration_compatible": true,
+    "respiration_compatible": false,
     "oxidation_compatible": true,
     "map_suitable": false,
-    "respiration_preference": "moderate",
-    "sources": [],
-    "barrier_basis": "Unverified seed values. No usable open source was found."
+    "respiration_preference": "low",
+    "sources": [
+      "hybrid_paper"
+    ],
+    "barrier_basis": "One measured 50 µm paper/PE-EVOH laminate. OTR at 23 °C from 0% to 75% RH; WVTR at 38 °C. Only partly recyclable: its residue exceeded typical paper-mill limits."
   }
 ]

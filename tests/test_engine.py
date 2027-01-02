@@ -199,7 +199,8 @@ def test_specification_ranges_are_ordered(
     [
         (StorageType.FROZEN, 40, ["outside the", "Food-safety risk"]),
         (StorageType.AMBIENT, 35, ["Food-safety risk"]),
-        (StorageType.CHILLED, 4, []),
+        (StorageType.CHILLED, 5, []),
+        (StorageType.CHILLED, 6, ["Food-safety risk"]),
         (StorageType.FROZEN, -18, []),
     ],
 )
@@ -223,12 +224,11 @@ def test_fallback_never_returns_safety_excluded_materials() -> None:
         "Micro-perforated LDPE film",
         "LDPE film",
         "PLA/PBAT biodegradable film",
-        "Paper-based laminate",
     }
 
     fatty = recommend(make_request(fat=25))
     fatty_names = {item.material for item in fatty.recommendations} | set(fatty.alternatives)
-    assert fatty_names == {"PLA/PBAT biodegradable film", "Paper-based laminate"}
+    assert fatty_names == {"PLA/PBAT biodegradable film"}
 
 
 def test_humidity_trace_matches_the_relaxed_moisture_limit() -> None:
@@ -336,3 +336,17 @@ def test_chilling_injury_is_flagged(
 ) -> None:
     mango = shelf_life("Mango", CommodityCategory.FRESH_PRODUCE, 83, storage, temperature)
     assert any("chilling injury" in warning for warning in mango.warnings) is expected
+
+
+@pytest.mark.parametrize("respiration", [0, 2, 12])
+def test_unfrozen_produce_is_never_offered_airtight_materials(respiration: float) -> None:
+    for storage, temperature in ((StorageType.CHILLED, 8), (StorageType.AMBIENT, 25)):
+        response = recommend(
+            make_request(respiration=respiration, storage=storage, temperature=temperature)
+        )
+        names = {item.material for item in response.recommendations} | set(response.alternatives)
+        assert names == {
+            "Micro-perforated LDPE film",
+            "LDPE film",
+            "PLA/PBAT biodegradable film",
+        }

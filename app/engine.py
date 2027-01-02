@@ -44,6 +44,9 @@ PERISHABLE_CATEGORIES = {
     CommodityCategory.READY_TO_EAT.value,
 }
 
+# FDA Food Code cold-holding limit, 41 °F.
+MAX_PERISHABLE_TEMP_C = 5
+
 STORAGE_TEMPERATURE_LIMITS_C = {
     StorageType.FROZEN: (-60, -18),
     StorageType.CHILLED: (-2, 15),
@@ -135,10 +138,11 @@ def _storage_warnings(request: RecommendationRequest, category: str) -> list[str
     if (
         category in PERISHABLE_CATEGORIES
         and request.commodity.moisture_content_pct > 20
-        and temperature > 8
+        and temperature > MAX_PERISHABLE_TEMP_C
     ):
         warnings.append(
-            f"Food-safety risk: moist {category} products are normally kept at 8 °C or below. "
+            f"Food-safety risk: moist {category} products must be kept at "
+            f"{MAX_PERISHABLE_TEMP_C} °C or below. "
             "Do not rely on the shelf-life estimate unless the product is processed to be "
             "shelf-stable."
         )
@@ -295,7 +299,7 @@ def _is_compatible(
 ) -> bool:
     if not _is_storage_compatible(material, request):
         return False
-    if _is_respiring(request, category) and not material["respiration_compatible"]:
+    if _needs_gas_exchange(request, category) and not material["respiration_compatible"]:
         return False
     oxidation_sensitive = (
         request.commodity.fat_content_pct >= 20 or category == CommodityCategory.OIL_FAT_RICH.value
@@ -691,7 +695,7 @@ def recommend(request: RecommendationRequest) -> RecommendationResponse:
     return RecommendationResponse(
         recommendations=output,
         alternatives=alternatives,
-        model_version="rules-v5",
+        model_version="rules-v6",
         disclaimer=(
             "Decision-support only. Validate the selected packaging, process conditions, "
             "shelf-life claim, and applicable food-safety requirements with a qualified "

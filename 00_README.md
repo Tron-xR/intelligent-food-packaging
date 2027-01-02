@@ -13,7 +13,8 @@ This folder contains the core design documents for the project. Read them in thi
 | 5 | `05_Data_Model_and_Knowledge_Base.md` | Database schema, packaging material knowledge base structure |
 | 6 | `06_Development_Phases.md` | Phase-wise roadmap, milestones, deliverables, timeline |
 | 7 | `07_Evaluation_and_Future_Scope.md` | Success metrics, testing strategy, sustainability/cost modules, extensions |
-| 8 | `README.md` | Working project setup, API example, implementation status, and verification commands |
+| 8 | `08_Expert_Review_and_Pilot.md` | Expert review sheet, rules to check, supplier data, pilot protocol |
+| 9 | `README.md` | Working project setup, API example, implementation status, and verification commands |
 
 ## One-line Summary
 

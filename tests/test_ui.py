@@ -42,24 +42,26 @@ def test_ui_payload_is_accepted_by_recommendation_api() -> None:
 def test_fetch_recommendation_uses_configured_api_endpoint(monkeypatch: Any) -> None:
     response = Mock()
     response.json.return_value = {"recommendations": [], "warnings": []}
-    calls: list[tuple[str, dict[str, Any], tuple[int, int]]] = []
+    calls: list[tuple[Any, ...]] = []
 
     def fake_post(
         url: str,
         *,
         json: dict[str, Any],
+        headers: dict[str, str],
         timeout: tuple[int, int],
     ) -> Mock:
-        calls.append((url, json, timeout))
+        calls.append((url, json, headers, timeout))
         return response
 
     monkeypatch.setattr(ui.requests, "post", fake_post)
+    monkeypatch.setattr(ui, "API_KEY", "test-key")
     payload = sample_payload()
 
     result = ui.fetch_recommendation(payload)
 
     assert result == {"recommendations": [], "warnings": []}
-    assert calls == [(f"{ui.API_BASE_URL}/recommend", payload, (5, 30))]
+    assert calls == [(f"{ui.API_BASE_URL}/recommend", payload, {"X-API-Key": "test-key"}, (5, 30))]
     response.raise_for_status.assert_called_once_with()
 
 
@@ -71,9 +73,9 @@ def open_page(monkeypatch: Any) -> tuple[AppTest, list[dict[str, Any]]]:
     sent: list[dict[str, Any]] = []
     api = TestClient(api_app)
 
-    def fake_post(url: str, *, json: dict[str, Any], timeout: tuple[int, int]) -> Any:
+    def fake_post(url: str, *, json: dict[str, Any], headers: dict[str, str], timeout: Any) -> Any:
         sent.append(json)
-        return api.post(url.removeprefix(ui.API_BASE_URL), json=json)
+        return api.post(url.removeprefix(ui.API_BASE_URL), json=json, headers=headers)
 
     monkeypatch.setattr(ui.requests, "post", fake_post)
     page = AppTest.from_file(str(Path(__file__).parents[1] / "app.py")).run(timeout=30)
@@ -116,6 +118,21 @@ def test_ui_submits_the_typed_frozen_temperature(monkeypatch: Any) -> None:
     assert not page.exception
     assert sent[0]["environment"]["storage_type"] == "frozen"
     assert sent[0]["environment"]["storage_temp_c"] == -30.0
+
+
+def test_ui_password_hides_the_form_until_it_is_correct(monkeypatch: Any) -> None:
+    monkeypatch.setenv("FOOD_PACKAGING_UI_PASSWORD", "test-password")
+    page, _ = open_page(monkeypatch)
+    assert [button.label for button in page.button] == ["Sign in"]
+
+    field(page.text_input, "Password").set_value("wrong")
+    field(page.button, "Sign in").click().run(timeout=30)
+    assert [button.label for button in page.button] == ["Sign in"]
+    assert page.error
+
+    field(page.text_input, "Password").set_value("test-password")
+    field(page.button, "Sign in").click().run(timeout=30)
+    assert field(page.button, "Generate packaging specification")
 
 
 def test_qr_payload_contains_recommendation_traceability() -> None:

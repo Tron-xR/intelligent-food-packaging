@@ -54,5 +54,13 @@
   "foodkeeper": {
     "title": "USDA FSIS FoodKeeper (CC0), read from a public copy of the dataset",
     "url": "https://raw.githubusercontent.com/jelera/food-shelflife-db/master/lib/seeds/ingredients.csv"
+  },
+  "microperf_otr": {
+    "title": "Enhancing Gas Transmission Rate of PBS/PBAT Composite Films: Microperforated Film Solutions for Mango Storage, Table 4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10809366/"
+  },
+  "microperf_wvtr": {
+    "title": "Microperforated Compostable Packaging Extends Shelf Life of Ethylene-Treated Banana Fruit",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9032186/"
   }
 }

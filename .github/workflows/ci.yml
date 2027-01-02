@@ -20,8 +20,13 @@ jobs:
 
   docker:
     runs-on: ubuntu-latest
+    env:
+      FOOD_PACKAGING_API_KEY: ci-test-key
+      FOOD_PACKAGING_UI_PASSWORD: ci-test-password
     steps:
       - uses: actions/checkout@v4
       - run: docker compose build api
       - run: docker compose up -d --wait
       - run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:8501/_stcore/health
+      - run: test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/recommendations)" = 401
+      - run: 'curl --fail -H "X-API-Key: ci-test-key" http://127.0.0.1:8000/recommendations'
